@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d52b1e">
 <title>Deutsch Weg</title>
-<meta name="claude:search" content="A German learning website for beginners heading to study in Germany, from A0 to Goethe A1 and A2. A mobile-first app with a bottom tab bar: learners work through 18 three-step lessons (learn, words, quiz) with audio, slow playback, hints, pronunciation guides, speaking exercises checked by microphone, flip flashcards, mock tests, a timed A1-style practice exam and games such as a der-die-das blitz, word match and dictation. It has a red header, a Berlin skyline with a moving tram, and earns XP, levels, streaks and badges like a language-learning app.">
+<meta name="claude:search" content="A beginner-friendly German learning app for students heading to Germany, from zero to Goethe A1 and A2. Mobile-first with four tabs (Learn, Review, Practise, Me): a welcome tour with a sound check, 32 lessons taught in small steps with audio for every German word, practice after each step, a final check at 80%, spaced revision and checkpoints, flashcards, a phrasebook, speaking exercises, mock tests, an A1-style exam and games. Red header, Berlin skyline art, XP, streaks and badges.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@ header{position:sticky;top:0;z-index:30;background:var(--red);color:#fff;padding
 .fl{display:grid;width:26px;height:18px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 2px #fff;flex:none}
 .fl i:nth-child(1){background:#000}.fl i:nth-child(2){background:#dd0000}.fl i:nth-child(3){background:#ffce00}
 /* mobile: bottom tab bar */
-nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding:4px max(4px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(4px,env(safe-area-inset-left,0px));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
 nav a{color:var(--mute);text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;border-radius:12px;font-weight:600;font-size:13px;line-height:1.1}
 nav a svg{width:24px;height:24px;transition:transform .2s}
 nav a{position:relative}.nb{position:absolute;top:3px;left:calc(50% + 4px);background:var(--red);color:#fff;font-size:11px;font-weight:700;min-width:18px;height:18px;padding:0 4px;border-radius:9px;display:grid;place-items:center;line-height:1}
@@ -301,6 +301,41 @@ input.right,.line.right{border-color:var(--ok)}input.wrong,.line.wrong{border-co
 @keyframes pop{to{transform:translateY(-70px);opacity:0}}
 .cf{position:fixed;top:-16px;z-index:90;width:9px;height:14px;pointer-events:none;animation:fall var(--d) cubic-bezier(.2,.6,.4,1) forwards}
 @keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+/* beginner app: lesson player, audio words, onboarding */
+@media(max-width:1039px){body.focus nav{display:none}body.focus{padding-bottom:0}}
+body.focus footer{display:none}
+.wide{width:100%}
+.warn{background:color-mix(in srgb,var(--gold) 24%,var(--bg));padding:12px 14px;border-radius:12px;text-align:left}
+.oknote{background:color-mix(in srgb,var(--ok) 15%,var(--bg));padding:10px 14px;border-radius:12px;font-weight:600}
+.ul2{padding-left:20px;margin:0 0 10px}.ul2 li{margin:6px 0}
+.help{text-align:left;margin-top:14px}.help summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.sc{text-align:center}.sc .mic{box-shadow:0 6px 0 #9e1c12}
+.cont{background:var(--sky2);border-radius:22px;overflow:hidden}
+.art2{height:150px;overflow:hidden}.art2 svg{width:100%;height:100%;display:block}
+@media(min-width:800px){.art2{height:190px}}
+.cont .in{padding:14px 18px 18px}
+.onb{max-width:600px;margin:0 auto}.onbart{border-radius:20px;margin-bottom:20px;height:170px}
+.lp{max-width:760px;margin:0 auto;min-height:calc(100vh - 80px);min-height:calc(100dvh - 80px);display:flex;flex-direction:column}
+.lptop{display:flex;align-items:center;gap:12px;padding:4px 0 10px}
+.lpx{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.lpbar{flex:1;height:14px;border-radius:9px;background:var(--line);overflow:hidden}.lpbar i{display:block;height:100%;background:var(--ok);border-radius:9px;transition:width .5s}
+.lpc{flex:1;padding:6px 0 24px;animation:up .35s ease both}
+.lpk{font-weight:700;color:var(--red);font-size:14px;text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+:root[data-theme=dark] .lpk{color:#ff8478}
+.lpfoot{position:sticky;bottom:0;z-index:5;background:var(--bg);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);display:flex;gap:10px}
+.lpfoot .btn{flex:1}.lpfoot[hidden]{display:none}
+.sw{cursor:pointer;border-bottom:2px dotted color-mix(in srgb,var(--red) 75%,transparent);white-space:normal;border-radius:3px}
+.sw:hover{background:color-mix(in srgb,var(--red) 10%,transparent)}
+.swi{width:.8em;height:.8em;margin-left:3px;vertical-align:-.05em;color:var(--red);display:inline-block}
+:root[data-theme=dark] .swi{color:#ff8478}
+.orow{display:flex;gap:8px;align-items:stretch}.orow .opt{flex:1}
+.osp{flex:none;width:50px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--red);display:grid;place-items:center;cursor:pointer}
+.osp svg{width:22px;height:22px}
+.btn.sm{min-height:40px;padding:6px 12px;font-size:15px;white-space:normal;text-align:left}
+.vw.heard{box-shadow:inset 0 0 0 2px var(--ok)}
+.node.lock{opacity:.5}
+.mode.lockd{opacity:.55}
+.stats .stat{background:var(--bg)}
 footer{background:var(--inkb);color:#f3f0ea}
 footer p{max-width:70ch}footer .btn{background:#f3f0ea;color:#16151a}
 @media(min-width:1040px){.toast{bottom:24px}}
@@ -313,13 +348,10 @@ footer p{max-width:70ch}footer .btn{background:#f3f0ea;color:#16151a}
  <div class="hb">
   <a class="brand" href="#home"><span class="fl"><i></i><i></i><i></i></span>Deutsch Weg</a>
   <nav aria-label="Main">
-   <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-   <a href="#lessons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg>Lessons</a>
+   <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h14"/></svg>Learn</a>
    <a href="#review"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/><path d="M12 8v4l3 2"/></svg>Review<span class="nb" id="rvb" hidden></span></a>
-   <a href="#cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="15" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Cards</a>
-   <a href="#test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10M3 6l1.5 1.5L7 5M3 12l1.5 1.5L7 11M3 18l1.5 1.5L7 17"/></svg>Test</a>
-   <a href="#exam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg>Exam</a>
-   <a href="#play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Games</a>
+   <a href="#practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Practise</a>
+   <a href="#me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>Me</a>
   </nav>
   <div class="hud">
    <span class="chip" title="Your level">Lv <b id="hl">1</b></span>
@@ -332,9 +364,8 @@ footer p{max-width:70ch}footer .btn{background:#f3f0ea;color:#16151a}
 <footer class="band">
  <div class="wrap">
   <h3>Deutsch Weg</h3>
-  <p>Practice material for A1–A2 German. The practice exam follows the four parts of the Goethe-Zertifikat A1 but is not an official test. Audio uses your browser's German voice: if you hear nothing, add a German voice in your system's speech settings, or try Chrome or Edge.</p>
+  <p>Practice material for A1–A2 German. The practice exam follows the four parts of the Goethe-Zertifikat A1 but is not an official test. Audio uses your device's German voice: if it is silent or sounds English, open Me → Sound.</p>
   <p class="small" id="ttsnote"></p>
-  <button class="btn" type="button" id="reset">Reset my progress</button>
  </div>
 </footer>
 <script>
@@ -357,22 +388,28 @@ const ex=(de,en)=>`<p class="ex"><button type="button" class="sp" data-say="${de
 const tip=t=>`<div class="tip"><b>Tip:</b> ${t}</div>`;
 const nchips=l=>`<div class="nums">${l.map(n=>`<button type="button" class="num" data-say="${numDe(n)}"><b>${n}</b><span>${numDe(n)}</span></button>`).join('')}</div>`;
 const artH=de=>de.replace(/^(der|die|das) /,'<span class="a-$1">$1</span> ');
+const lchips=l=>`<div class="nums">${l.map(([c,n,s])=>`<button type="button" class="num" data-say="${n}"><b>${c}</b><span>${s}</span></button>`).join('')}</div>`;
+const ABC=[['A','A','ah'],['B','Be','beh'],['C','Ze','tseh'],['D','De','deh'],['E','E','eh'],['F','Ef','ef'],['G','Ge','geh'],['H','Ha','hah'],['I','I','ee'],['J','Jott','yot'],['K','Ka','kah'],['L','El','el'],['M','Em','em'],['N','En','en'],['O','O','oh'],['P','Pe','peh'],['Q','Ku','koo'],['R','Er','air'],['S','Es','es'],['T','Te','teh'],['U','U','oo'],['V','Vau','fow'],['W','We','veh'],['X','Ix','iks'],['Y','Ypsilon','IP-see-lon'],['Z','Zett','tset'],['Ä','Ä','like e in "bed"'],['Ö','Ö','rounded "ay"'],['Ü','Ü','rounded "ee"'],['ß','Eszett','es-TSET']];
+/* audio for German text anywhere: tappable words */
+const SWI='<svg class="swi" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>';
+const strip=h=>String(h).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').trim();
+const EN_RE=/\b(the|a|is|are|I|you|your|me|my|his|her|our|only|like|thank|sorry|good|they|we|she|he|it|by|on|at|left|back|ahead|hospital|health|sick|rent|furnished|renovated|available|immediately|from|next|true|false|can|of|to|and|with|for|o'clock)\b/i;
+const NOAUD=/sound|pronounc|letter/i;
+const isDe=t=>{t=strip(t);return!!t&&!/^[\d\s:.,€%–\-]+$/.test(t)&&!EN_RE.test(t)};
+function splitTop(t){const out=[];let d=0,cur='';for(let i=0;i<t.length;i++){const ch=t[i];if(ch==='(')d++;if(ch===')')d--;
+ if(!d){if(ch==='→'){out.push(cur.trimEnd(),' → ');cur='';while(t[i+1]===' ')i++;continue}const m=t.startsWith(' / ',i)?' / ':t.startsWith(', ',i)?', ':null;if(m){out.push(cur,m);cur='';i+=m.length-1;continue}}cur+=ch}
+ out.push(cur);return out}
+function swH(p){const g=p.replace(/\([^)]*\)/g,'').trim();if(!g||/^[–\-]/.test(g)||/^[\d:.\s]+$/.test(g))return esc(p);return`<span class="sw" role="button" tabindex="0" data-say="${esc(g)}">${esc(p.trim())}${SWI}</span>`}
+function sayHTML(t,pre){t=t.trim();if(pre){const i=t.indexOf('→');if(i>0)return swH(t.slice(0,i))+' '+esc(t.slice(i))}return splitTop(t).map((p,k)=>k%2?esc(p):swH(p)).join('')}
+const TS={'1-0':[0],'1-1':[0],'2-0':[2],'2-1':[2],'4-0':{c:[0,1,2],h:1},'5-0':[1,2,3],'5-1':[3],'6-0':{c:[0,1,2,3],h:1},'8-0':[0,2],'9-0':['0p',1,2],'11-0':[0,1],'11-1':[1,2],'13-0':{c:[0,1],h:1},'15-0':[1,2],'15-1':[0,1,2,3],'16-0':{c:[0,1,2,3,4],h:1},'17-0':[0,2],'19-0':[1],'26-0':[1,2],'26-1':[0,1,2,3],'28-0':[2],'32-0':[0],'7-0':[0,1],'7-1':[0],'10-0':[1,2],'12-0':{c:[0,1,2,3,4,5],h:1},'12-1':[0],'14-0':[0],'14-1':[0,1],'18-0':[0],'18-1':[0],'20-0':[0],'20-1':[0],'21-0':[0],'21-1':[0,1],'22-0':[0],'23-0':[0,1],'24-0':[0,1,2],'24-1':[0],'24-2':[0],'25-0':[0],'27-0':[0],'27-1':[0,1],'29-0':[0,1,2],'30-0':[0,1,2]};
+function annotate(root){if(!root)return;
+ root.querySelectorAll('table[data-t]').forEach(t=>{const sp=TS[t.dataset.t];if(!sp)return;const cols=Array.isArray(sp)?sp:sp.c,hd=!Array.isArray(sp)&&sp.h;
+  [...t.rows].forEach(r=>{const isH=r.parentNode.tagName==='THEAD';if(isH&&!hd)return;[...r.cells].forEach((c,ci)=>{const m=cols.find(x=>x===ci||x===ci+'p');if(m===undefined||(isH&&ci===0)||!c.textContent.trim())return;c.innerHTML=sayHTML(c.textContent,m===ci+'p')})})});
+ root.querySelectorAll('b').forEach(b=>{if(b.closest('table,.ex,[data-say],.tip,.terms,.num,.sw,.warn'))return;const t=b.textContent.trim();if(!t||/:$/.test(t)||/^-/.test(t)||!isDe(t))return;b.innerHTML=sayHTML(t)})}
 
 /* ---------- LESSONS ---------- */
 const L=[
-{id:1,lv:'A1',de:'Das Alphabet',en:'Alphabet & sounds',intro:'German is written almost exactly as it is spoken. Learn these sound rules once and you can read any word aloud.',
-body:`<h3>Letters that sound different from English</h3>${tbl([['Letter','Sounds like','Example'],['w','English v','Wasser (water)'],['v','English f','Vogel (bird)'],['z','ts','Zug (train)'],['j','English y','ja (yes)'],['s before a vowel','English z','Sonne (sun)'],['ß','ss','Straße (street)']])}
-<h3>The umlauts: ä, ö, ü</h3><p><b>ä</b> sounds like the e in "bed". For <b>ö</b>, say "ay" while rounding your lips. For <b>ü</b>, say "ee" while rounding your lips.</p>${ex('Mädchen','girl')}${ex('schön','beautiful')}${ex('Tür','door')}
-<h3>Letter pairs</h3>${tbl([['Pair','Sound','Example'],['ei','"eye"','Wein (wine)'],['ie','"ee"','Brief (letter)'],['eu / äu','"oy"','Deutsch, Häuser'],['sch','"sh"','Schule (school)'],['st / sp at the start','"sht" / "shp"','Straße, Sport'],['ch after a, o, u','throaty, like Scottish "loch"','Buch (book)'],['ch after e, i','a soft hiss, like the h in "huge"','ich (I)']])}
-${tip('For ei and ie, say the second letter. In Brief you hear "ee" (e); in Wein you hear "eye" (i).')}`,
-voc:[['das Wasser','water'],['der Vogel','bird'],['der Zug','train'],['ja','yes'],['nein','no'],['die Schule','school'],['die Straße','street'],['der Wein','wine'],['der Brief','letter'],['Deutsch','German (language)']],
-quiz:[{q:'How is the w in "Wasser" pronounced?',o:['like English w','like English v','like English f'],a:1,x:'German w = the English v sound.'},
-{q:'Which word has the "ee" sound?',o:['Wein','Brief','Deutsch'],a:1,x:'ie sounds like "ee"; ei sounds like "eye".'},
-{q:'"ß" is pronounced like…',o:['ss','b','sch'],a:0,x:'ß is a sharp double s: Straße.'},
-{q:'How does the Z in "Zug" sound?',o:['like English z','ts','s'],a:1,x:'German z is always "ts".'},
-{q:'The "sp" at the start of "Sport" sounds like…',o:['sp','shp','sv'],a:1,x:'st and sp at the start of a word sound like "sht" and "shp".'}]},
-
-{id:2,lv:'A1',de:'Hallo!',en:'Greetings & introductions',intro:'The first words you will use at the airport, at university and in your new flat.',
+{id:1,lv:'A1',de:'Hallo!',en:'Greetings & introductions',intro:'The first words you will use at the airport, at university and in your new flat.',
 body:`<h3>Hello and goodbye</h3>${tbl([['German','English','When'],['Hallo','Hello','any time, informal'],['Guten Morgen','Good morning','until about 11 am'],['Guten Tag','Good day','daytime, polite'],['Guten Abend','Good evening','from about 6 pm'],['Gute Nacht','Good night','going to bed'],['Tschüss','Bye','informal'],['Auf Wiedersehen','Goodbye','polite']])}
 <h3>du or Sie?</h3><p><b>du</b> is for friends, family, children and other students. <b>Sie</b> (always with a capital S) is for strangers, professors, officials and people at work. When you are not sure, use Sie.</p>
 <h3>Introduce yourself</h3>${ex('Ich heiße Karim.','My name is Karim.')}${ex('Ich komme aus Indien.','I come from India.')}${ex('Ich wohne in Hamburg.','I live in Hamburg.')}${ex('Ich lerne Deutsch.','I am learning German.')}${ex('Wie geht es Ihnen? – Gut, danke.','How are you? (formal) – Good, thanks.')}${ex("Wie geht's?","How's it going? (informal)")}
@@ -383,6 +420,23 @@ quiz:[{q:'You meet your professor at 9 am. What do you say?',o:["Hallo, wie geht
 {q:'"Ich ___ Anna." (My name is Anna.)',o:['heiße','heißt','heißen'],a:0,x:'ich heiße, du heißt, er/sie heißt.'},
 {q:'What does "Entschuldigung" mean?',o:['thank you','excuse me / sorry','good evening'],a:1},
 {q:'Someone says "Danke!". What is a polite reply?',o:['Bitte!','Tschüss!','Nein!'],a:0,x:'Bitte also means "you are welcome".'}]},
+
+{id:2,lv:'A1',de:'Das Alphabet',en:'Letters, spelling & sounds',intro:'Learn the German names of the letters so you can spell your name, then the sound rules that let you read any German word aloud.',
+body:`<h3>The letters A to Z</h3><p>Tap each letter to hear its German name. People at the university, the bank and the town hall will ask you to spell your name.</p>${lchips(ABC)}
+<h3>Spell your name</h3>${ex('Wie schreibt man das?','How do you spell that?')}${ex('Können Sie das bitte buchstabieren?','Can you spell that, please?')}<p class="ex"><button type="button" class="sp" data-say="Ka – A – Er – I – Em" aria-label="Listen">${SPK}</button><span><b>K – A – R – I – M</b><br><small>Karim, letter by letter</small></span></p>${tip('Spell your own name out loud with the letters above, until you can do it without looking.')}
+<h3>Letters that sound different from English</h3>${tbl([['Letter','Sounds like','Example'],['w','English v','Wasser (water)'],['v','English f','Vogel (bird)'],['z','ts','Zug (train)'],['j','English y','ja (yes)'],['s before a vowel','English z','Sonne (sun)'],['ß','ss','Straße (street)']])}
+<h3>The umlauts: ä, ö, ü</h3><p><b>ä</b> sounds like the e in "bed". For <b>ö</b>, say "ay" while rounding your lips. For <b>ü</b>, say "ee" while rounding your lips.</p>${ex('Mädchen','girl')}${ex('schön','beautiful')}${ex('Tür','door')}
+<h3>Letter pairs</h3>${tbl([['Pair','Sound','Example'],['ei','"eye"','Wein (wine)'],['ie','"ee"','Brief (letter)'],['eu / äu','"oy"','Deutsch, Häuser'],['sch','"sh"','Schule (school)'],['st / sp at the start','"sht" / "shp"','Straße, Sport'],['ch after a, o, u','throaty, like Scottish "loch"','Buch (book)'],['ch after e, i','a soft hiss, like the h in "huge"','ich (I)']])}
+${tip('For ei and ie, say the second letter. In Brief you hear "ee" (e); in Wein you hear "eye" (i).')}`,
+voc:[['buchstabieren','to spell'],['der Buchstabe','letter (A, B, C)'],['das Wasser','water'],['der Vogel','bird'],['der Zug','train'],['ja','yes'],['nein','no'],['die Schule','school'],['die Straße','street'],['der Wein','wine'],['der Brief','letter'],['Deutsch','German (language)']],
+quiz:[{q:'How do you say the letter W in German?',o:['"veh"','"double-u"','"wee"'],a:0,c:0,x:'W is called We, said "veh".'},
+{q:'The letter J is called…',o:['"yot"','"jay"','"gee"'],a:0,c:0,x:'J = Jott, said "yot".'},
+{q:'Someone asks you: "Wie schreibt man das?" They want you to…',o:['spell it','say it again','write it down'],a:0,c:1,x:'Wie schreibt man das? = How do you spell that?'},
+{c:2,q:'How is the w in "Wasser" pronounced?',o:['like English w','like English v','like English f'],a:1,x:'German w = the English v sound.'},
+{c:4,q:'Which word has the "ee" sound?',o:['Wein','Brief','Deutsch'],a:1,x:'ie sounds like "ee"; ei sounds like "eye".'},
+{c:2,q:'"ß" is pronounced like…',o:['ss','b','sch'],a:0,x:'ß is a sharp double s: Straße.'},
+{c:2,q:'How does the Z in "Zug" sound?',o:['like English z','ts','s'],a:1,x:'German z is always "ts".'},
+{c:4,q:'The "sp" at the start of "Sport" sounds like…',o:['sp','shp','sv'],a:1,x:'st and sp at the start of a word sound like "sht" and "shp".'}]},
 
 {id:3,lv:'A1',de:'Zahlen',en:'Numbers 0–100',intro:'You need numbers for prices, ages, phone numbers, addresses and times. Tap any number to hear it.',
 body:`<h3>0 to 20</h3>${nchips([...Array(21).keys()])}<p>13 to 19 are built as "three-ten", "four-ten"… Watch out: <b>sechzehn</b> (16) and <b>siebzehn</b> (17) drop letters.</p>
@@ -435,7 +489,24 @@ quiz:[{q:'Du ___ in Berlin. (wohnen)',o:['wohne','wohnst','wohnt'],a:1},
 {t:'type',q:'Ich ___ Musik. (hören)',a:['höre'],x:'ich höre.'},
 {q:'"Morgen spiele ich Fußball" means…',o:['I played football this morning','Tomorrow I will play football','I play football every morning'],a:1,x:'Present tense + a time word can express the future. (der Morgen = the morning, but morgen = tomorrow.)'}]},
 
-{id:7,lv:'A1',de:'Fragen',en:'Questions & saying no',intro:'Ask for information, check what you heard, and say "not" correctly.',
+{id:7,lv:'A1',de:'Woher kommst du?',en:'Countries, languages & your details',intro:'Say where you come from and which languages you speak, and fill in your details on a form.',
+body:`<h3>Where are you from?</h3>${ex('Woher kommst du?','Where are you from? (informal)')}${ex('Woher kommen Sie?','Where are you from? (formal)')}${ex('Ich komme aus Bangladesch.','I come from Bangladesh.')}${ex('Ich komme aus der Türkei.','I come from Turkey.')}${ex('Ich wohne jetzt in Deutschland.','I live in Germany now.')}
+${tip('Most countries have no article: aus Indien, aus Deutschland. A few have one: aus der Türkei, aus der Schweiz, aus dem Iran, aus den USA.')}
+<h3>Countries and languages</h3>${tbl([['Country','Language','English'],['Deutschland','Deutsch','Germany – German'],['Österreich','Deutsch','Austria – German'],['Indien','Hindi, Englisch','India – Hindi, English'],['Bangladesch','Bengalisch','Bangladesh – Bengali'],['Pakistan','Urdu','Pakistan – Urdu'],['China','Chinesisch','China – Chinese'],['Spanien','Spanisch','Spain – Spanish'],['Frankreich','Französisch','France – French']])}
+${ex('Welche Sprachen sprichst du?','Which languages do you speak?')}${ex('Ich spreche Englisch und ein bisschen Deutsch.','I speak English and a little German.')}
+<p>The verb sprechen changes its vowel: ich spreche, du <b>sprichst</b>, er / sie <b>spricht</b>.</p>
+<h3>Your details on a form</h3><p>In Germany you fill in many forms (<b>Formulare</b>): at the town hall, at the bank and at the university.</p>${tbl([['On the form','Meaning'],['Vorname','first name'],['Nachname / Familienname','surname'],['Geburtsdatum','date of birth'],['Geburtsort','place of birth'],['Staatsangehörigkeit','nationality'],['Adresse','address'],['Telefonnummer','phone number'],['Unterschrift','signature']])}
+${ex('Wie ist Ihre Adresse?','What is your address?')}${ex('Wie alt sind Sie? – Ich bin dreiundzwanzig.','How old are you? – I am twenty-three.')}`,
+voc:[['das Land','country'],['die Sprache','language'],['kommen aus','to come from'],['Deutschland','Germany'],['Englisch','English (language)'],['die Stadt','city / town'],['der Vorname','first name'],['der Nachname','surname'],['die Adresse','address'],['die Telefonnummer','phone number'],['das Geburtsdatum','date of birth'],['das Alter','age'],['die Staatsangehörigkeit','nationality'],['die Unterschrift','signature'],['verheiratet','married'],['ledig','single (not married)']],
+quiz:[{q:'Woher ___ du?',o:['kommst','kommt','komme'],a:0},
+{q:'"Ich komme ___ Indien." (from)',o:['aus','in','nach'],a:0},
+{q:'Which country is used with an article?',o:['Türkei','Indien','Spanien'],a:0,x:'aus der Türkei. Most countries have no article.'},
+{q:'Er ___ drei Sprachen.',o:['spricht','sprecht','sprechen'],a:0,x:'sprechen changes its vowel: du sprichst, er spricht.'},
+{q:'On a form, "Vorname" asks for your…',o:['first name','surname','nickname'],a:0,noOA:1,say:'Vorname'},
+{q:'"Staatsangehörigkeit" asks for your…',o:['nationality','address','signature'],a:0,noOA:1,say:'Staatsangehörigkeit'},
+{t:'type',q:'Ich spreche Englisch und ein bisschen ___. (German)',a:['Deutsch']}]},
+
+{id:8,lv:'A1',de:'Fragen',en:'Questions & saying no',intro:'Ask for information, check what you heard, and say "not" correctly.',
 body:`<h3>W-questions: the verb is second</h3>${tbl([['Word','Meaning','Example'],['Wer?','Who?','Wer ist das?'],['Was?','What?','Was machst du?'],['Wo?','Where?','Wo wohnst du?'],['Woher?','Where from?','Woher kommst du?'],['Wohin?','Where to?','Wohin fährst du?'],['Wann?','When?','Wann beginnt der Kurs?'],['Wie?','How?','Wie heißt du?'],['Warum?','Why?','Warum lernst du Deutsch?'],['Wie viel?','How much?','Wie viel kostet das?']])}
 <h3>Yes / no questions: the verb comes first</h3>${ex('Kommst du aus Indien?','Do you come from India?')}${ex('Sprechen Sie Englisch?','Do you speak English?')}
 <h3>nicht or kein?</h3><p><b>kein</b> replaces "ein" or no article before a noun: Ich habe <b>keine</b> Zeit. <b>nicht</b> negates everything else: Ich komme <b>nicht</b>. Das ist <b>nicht</b> gut.</p>
@@ -448,7 +519,7 @@ quiz:[{q:'___ kommst du? – Aus Ghana.',o:['Wo','Woher','Wohin'],a:1},
 {q:'Das ist ___ teuer.',o:['kein','nicht','keine'],a:1,x:'teuer is an adjective, not a noun → nicht.'},
 {q:'Kommst du nicht mit? – ___, ich komme mit!',o:['Ja','Doch','Nein'],a:1,x:'Doch contradicts a negative question.'}]},
 
-{id:8,lv:'A1',de:'Familie',en:'Family & "my, your"',intro:'Talk about the people in your life, and learn how to say my, your, his and her.',
+{id:9,lv:'A1',de:'Familie',en:'Family & "my, your"',intro:'Talk about the people in your life, and learn how to say my, your, his and her.',
 body:`<h3>Possessives</h3>${tbl([['Person','masculine / neuter','feminine / plural'],['ich → my','mein','meine'],['du → your','dein','deine'],['er → his','sein','seine'],['sie → her','ihr','ihre'],['wir → our','unser','unsere'],['Sie → your (formal)','Ihr','Ihre']])}
 ${ex('Das ist mein Bruder.','This is my brother.')}${ex('Das ist meine Schwester.','This is my sister.')}${ex('Meine Eltern wohnen nicht in Deutschland.','My parents do not live in Germany.')}${ex('Hast du Geschwister? – Ja, ich habe zwei Brüder.','Do you have siblings? – Yes, I have two brothers.')}
 ${tip('The ending depends on the noun that follows, not on the owner: Anna and her brother = Anna und ihr Bruder.')}`,
@@ -459,7 +530,21 @@ quiz:[{q:'Das ist ___ Mutter.',o:['mein','meine','meinen'],a:1},
 {q:'"sein Bruder" means…',o:['his brother','her brother','your brother'],a:0},
 {q:'Anna and her sister: "Anna und ___ Schwester"',o:['sein','ihre','seine'],a:1,x:'ihr = her; Schwester is feminine → ihre.'}]},
 
-{id:9,lv:'A1',de:'Die Zeit',en:'Days, months & the clock',intro:'Make appointments, read timetables and never be late for a lecture.',
+{id:10,lv:'A1',de:'Ein, zwei, viele',en:'Plurals & things for your course',intro:'Name the things you need for your German course, and learn how German makes plurals.',
+body:`<h3>Things you need for class</h3>${ex('Was ist das? – Das ist ein Kuli.','What is that? – That is a pen.')}${ex('Wie heißt das auf Deutsch?','What is that called in German?')}${ex('Hast du einen Bleistift für mich?','Do you have a pencil for me?')}${ex('Ich habe eine Frage.','I have a question.')}
+<h3>Plural: always die</h3><p>In the plural the article is always <b>die</b>, for every gender. The noun usually gets a new ending, and sometimes an umlaut too.</p>${tbl([['Ending','Singular','Plural'],['-n / -en','die Tasche','die Taschen'],['-e','der Tisch','die Tische'],['-e + umlaut','der Stuhl','die Stühle'],['-er + umlaut','das Buch','die Bücher'],['-s','das Handy','die Handys'],['no change','der Computer','die Computer']])}
+${tip('Learn each noun with its plural: der Stuhl, die Stühle. Dictionaries write it like this: Stuhl, der, -¨e.')}
+<h3>One, two, many</h3><p>ein has no plural. Use a number, or no article at all.</p>${ex('Ich habe ein Buch.','I have one book.')}${ex('Ich habe zwei Bücher.','I have two books.')}${ex('Hast du Stifte? – Nein, ich habe keine Stifte.','Do you have pens? – No, I have no pens.')}
+${tip('kein works in the plural too: keine Bücher, keine Fragen.')}`,
+voc:[['das Heft','exercise book'],['der Kuli','pen'],['der Bleistift','pencil'],['die Tasche','bag'],['der Rucksack','backpack'],['das Wörterbuch','dictionary'],['die Brille','glasses'],['das Ladegerät','charger'],['die Frage','question'],['die Antwort','answer'],['das Papier','paper'],['die Seite','page'],['der Kurs','course'],['die Hausaufgabe','homework'],['das Beispiel','example'],['der Fehler','mistake']],
+quiz:[{q:'In the plural, the article is always…',o:['der','die','das'],a:1,keep:1},
+{q:'der Stuhl → die ___',o:['Stühle','Stuhls','Stuhlen'],a:0},
+{q:'das Buch → die ___',o:['Buchs','Bücher','Buche'],a:1},
+{q:'"Ich habe zwei ___." (das Handy)',o:['Handys','Handyen','Handy'],a:0},
+{q:'Hast du Stifte? – Nein, ich habe ___ Stifte.',o:['kein','keine','keinen'],a:1,x:'kein in the plural: keine.'},
+{q:'"Wie heißt das auf Deutsch?" means…',o:['What is that called in German?','Do you speak German?','Where is the German book?'],a:0}]},
+
+{id:11,lv:'A1',de:'Die Zeit',en:'Days, months & the clock',intro:'Make appointments, read timetables and never be late for a lecture.',
 body:`<h3>Days and months</h3><p>Use <b>am</b> with days (am Montag), <b>im</b> with months and seasons (im Januar, im Sommer) and <b>um</b> with clock times (um 9 Uhr).</p>
 ${tbl([['Days','Months'],['Montag, Dienstag, Mittwoch','Januar, Februar, März, April'],['Donnerstag, Freitag','Mai, Juni, Juli, August'],['Samstag, Sonntag','September, Oktober, November, Dezember']])}
 <h3>Telling the time</h3>${tbl([['Time','Official','Everyday'],['8:00','acht Uhr','acht'],['8:15','acht Uhr fünfzehn','Viertel nach acht'],['8:30','acht Uhr dreißig','halb neun'],['8:45','acht Uhr fünfundvierzig','Viertel vor neun'],['20:00','zwanzig Uhr','acht (abends)']])}
@@ -473,7 +558,22 @@ quiz:[{q:'"halb vier" is…',o:['3:30','4:30','4:00'],a:0,x:'halb vier = half to
 {q:'Class starts at 9: "Der Unterricht beginnt ___ neun Uhr."',o:['um','am','im'],a:0,keep:1},
 {q:'Which day comes after Mittwoch?',o:['Dienstag','Donnerstag','Freitag'],a:1}]},
 
-{id:10,lv:'A1',de:'Essen & Einkaufen',en:'Food & shopping',intro:'Order at the bakery, ask for prices and pay at the supermarket.',
+{id:12,lv:'A1',de:'Freizeit',en:'Hobbies, "gern" & verbs that change',intro:'Talk about what you like doing, and meet the verbs that change their vowel with du and er.',
+body:`<h3>I like doing it: gern</h3><p>To say you like doing something, put <b>gern</b> after the verb. For things you do not like, use <b>nicht gern</b>.</p>${ex('Ich spiele gern Fußball.','I like playing football.')}${ex('Ich koche gern.','I like cooking.')}${ex('Ich tanze nicht gern.','I do not like dancing.')}${ex('Was machst du gern?','What do you like doing?')}${ex('Was machst du in deiner Freizeit?','What do you do in your free time?')}
+<h3>Verbs that change their vowel</h3><p>Some verbs change their vowel, but only with du and er / sie / es. All the other forms are regular.</p>${tbl([['','fahren','lesen','sprechen','essen','sehen'],['ich','fahre','lese','spreche','esse','sehe'],['du','fährst','liest','sprichst','isst','siehst'],['er / sie / es','fährt','liest','spricht','isst','sieht'],['wir','fahren','lesen','sprechen','essen','sehen']])}
+${ex('Fährst du mit dem Fahrrad zur Uni?','Do you ride your bike to university?')}${ex('Sie liest gern Bücher.','She likes reading books.')}
+${tip('The changes are a → ä, e → i and e → ie. Two more: schlafen → du schläfst, nehmen → du nimmst.')}
+<h3>How often?</h3>${tbl([['German','English'],['immer','always'],['oft','often'],['manchmal','sometimes'],['selten','rarely'],['nie','never']])}
+${ex('Am Wochenende treffe ich oft Freunde.','At the weekend I often meet friends.')}${ex('Ich gehe manchmal ins Kino.','I sometimes go to the cinema.')}`,
+voc:[['die Freizeit','free time'],['das Hobby','hobby'],['gern','gladly (I like doing it)'],['tanzen','to dance'],['singen','to sing'],['wandern','to hike'],['fotografieren','to take photos'],['der Sport','sport'],['der Fußball','football'],['die Musik','music'],['der Film','film'],['treffen','to meet'],['fahren','to go (by vehicle) / to drive'],['oft','often'],['manchmal','sometimes'],['nie','never']],
+quiz:[{q:'Du ___ ein Buch. (lesen)',o:['liest','lest','lesst'],a:0},
+{q:'Er ___ nach Berlin. (fahren)',o:['fährt','fahrt','fähren'],a:0},
+{q:'"Ich koche gern." means…',o:['I like cooking','I cook a lot','I have to cook'],a:0},
+{q:'Where does gern go?',o:['Ich spiele gern Tennis.','Ich gern spiele Tennis.','Gern ich spiele Tennis.'],a:0,x:'gern comes after the verb.'},
+{q:'"manchmal" means…',o:['sometimes','never','always'],a:0,noOA:1,say:'manchmal'},
+{q:'Was ___ du gern? (essen)',o:['isst','esst','essen'],a:0,x:'essen → du isst.'}]},
+
+{id:13,lv:'A1',de:'Essen & Einkaufen',en:'Food & shopping',intro:'Order at the bakery, ask for prices and pay at the supermarket.',
 body:`<h3>Ich möchte… (I would like…)</h3>${tbl([['','möchten'],['ich','möchte'],['du','möchtest'],['er / sie / es','möchte'],['wir','möchten'],['ihr','möchtet'],['sie / Sie','möchten']])}
 ${ex('Ich möchte ein Brötchen, bitte.','I would like a bread roll, please.')}${ex('Was kostet das?','How much does that cost?')}${ex('Das kostet zwei Euro achtzig.','That costs €2.80.')}${ex('Kann ich mit Karte zahlen?','Can I pay by card?')}${ex('Ich nehme den Käse.','I will take the cheese.')}${ex('Die Rechnung, bitte.','The bill, please.')}
 ${tip('Some small bakeries and cafés only take cash (Bargeld), so it is worth asking: Kann ich mit Karte zahlen?')}`,
@@ -484,7 +584,22 @@ quiz:[{q:'Ich ___ einen Tee, bitte.',o:['möchte','möchtest','möchten'],a:0},
 {q:'___ Käse',o:['der','die','das'],a:0,keep:1},
 {q:'"Kann ich mit Karte zahlen?" means…',o:['Can I pay by card?','Can I have a map?','Can I pay later?'],a:0}]},
 
-{id:11,lv:'A1',de:'Akkusativ',en:'The accusative (direct object)',intro:'When a noun is the thing you have, need, buy or see, only the masculine article changes.',
+{id:14,lv:'A1',de:'Kleidung & Farben',en:'Clothes, colours & describing things',intro:'Buy clothes, say what colour something is and describe things with simple adjectives.',
+body:`<h3>Colours</h3>${tbl([['German','English'],['rot','red'],['blau','blue'],['grün','green'],['gelb','yellow'],['schwarz','black'],['weiß','white'],['grau','grey'],['braun','brown']])}
+${ex('Welche Farbe hat die Jacke? – Sie ist blau.','What colour is the jacket? – It is blue.')}
+${tip('Light and dark: hellblau (light blue), dunkelgrün (dark green).')}
+<h3>Describing things</h3><p>After sein the adjective has no ending: Die Hose ist lang.</p>${tbl([['German','Opposite','English'],['groß','klein','big – small'],['lang','kurz','long – short'],['teuer','billig','expensive – cheap'],['neu','alt','new – old'],['schön','hässlich','nice – ugly']])}
+<p><b>zu</b> means too and <b>sehr</b> means very.</p>${ex('Die Schuhe sind zu klein.','The shoes are too small.')}${ex('Der Pullover ist sehr schön.','The jumper is very nice.')}
+<h3>In the shop</h3>${ex('Ich suche eine Jacke.','I am looking for a jacket.')}${ex('Kann ich die Hose anprobieren?','Can I try on the trousers?')}${ex('Haben Sie das auch in Größe M?','Do you have that in size M too?')}${ex('Die Jacke passt gut. Ich nehme sie.','The jacket fits well. I will take it.')}`,
+voc:[['die Kleidung','clothes'],['die Jacke','jacket'],['die Hose','trousers'],['das Hemd','shirt'],['der Pullover','jumper / sweater'],['das Kleid','dress'],['die Schuhe','shoes (pl.)'],['die Farbe','colour'],['rot','red'],['blau','blue'],['schwarz','black'],['weiß','white'],['groß','big / tall'],['klein','small'],['teuer','expensive'],['billig','cheap']],
+quiz:[{q:'"schwarz" is…',o:['black','white','grey'],a:0,noOA:1,say:'schwarz'},
+{q:'The trousers are too long: "Die Hose ist ___ lang."',o:['zu','sehr','so'],a:0},
+{q:'"anprobieren" means…',o:['to try on','to buy','to give back'],a:0,noOA:1,say:'anprobieren'},
+{q:'The opposite of "teuer" is…',o:['billig','groß','neu'],a:0},
+{q:'Welche Farbe hat eine Banane?',o:['gelb','blau','rot'],a:0},
+{q:'"Ich suche eine Jacke." means…',o:['I am looking for a jacket','I am buying a jacket','I have a jacket'],a:0}]},
+
+{id:15,lv:'A1',de:'Akkusativ',en:'The accusative (direct object)',intro:'When a noun is the thing you have, need, buy or see, only the masculine article changes.',
 body:`<h3>Only der changes</h3>${tbl([['','Nominative (subject)','Accusative (object)'],['masculine','der / ein / kein','<b>den / einen / keinen</b>'],['feminine','die / eine / keine','die / eine / keine'],['neuter','das / ein / kein','das / ein / kein'],['plural','die / – / keine','die / – / keine']])}
 ${ex('Ich habe einen Bruder.','I have a brother.')}${ex('Ich brauche einen Laptop.','I need a laptop.')}${ex('Siehst du den Bus?','Do you see the bus?')}${ex('Ich kaufe die Milch und das Brot.','I buy the milk and the bread.')}
 <h3>Verbs that take the accusative</h3><p>haben, brauchen, kaufen, sehen, möchten, nehmen, suchen, essen, trinken, besuchen…</p>
@@ -498,7 +613,7 @@ quiz:[{q:'Ich brauche ___ Schlüssel. (der Schlüssel)',o:['der','den','dem'],a:
 {q:'Siehst du den Mann? – Ja, ich sehe ___.',o:['er','ihn','ihm'],a:1},
 {t:'type',q:'Ich trinke ___ Kaffee. (a coffee – der Kaffee)',a:['einen'],x:'der → einen in the accusative.'}]},
 
-{id:12,lv:'A1',de:'Modalverben',en:'Can, must, want, may',intro:'Modal verbs let you ask for permission, say what you need to do and what you can do.',
+{id:16,lv:'A1',de:'Modalverben',en:'Can, must, want, may',intro:'Modal verbs let you ask for permission, say what you need to do and what you can do.',
 body:`<h3>The forms</h3>${tbl([['','können (can)','müssen (must)','wollen (want)','dürfen (may)'],['ich','kann','muss','will','darf'],['du','kannst','musst','willst','darfst'],['er / sie / es','kann','muss','will','darf'],['wir','können','müssen','wollen','dürfen'],['ihr','könnt','müsst','wollt','dürft'],['sie / Sie','können','müssen','wollen','dürfen']])}
 <p>Also: <b>sollen</b> (should): ich soll, du sollst. <b>möchten</b> (would like): see the food lesson.</p>
 <h3>Sentence bracket</h3><p>The modal verb is in position 2; the second verb goes to the very end, unchanged.</p>${ex('Ich kann ein bisschen Deutsch sprechen.','I can speak a little German.')}${ex('Ich muss heute lernen.','I have to study today.')}${ex('Darf ich hier parken?','May I park here?')}${ex('Wir wollen in Deutschland studieren.','We want to study in Germany.')}
@@ -511,7 +626,7 @@ quiz:[{q:'Ich ___ gut kochen.',o:['kann','kannst','können'],a:0},
 {q:'___ ich das Fenster öffnen? (May I…?)',o:['Muss','Darf','Will'],a:1},
 {t:'type',q:'Er ___ nach Hause gehen. (müssen)',a:['muss'],x:'er muss.'}]},
 
-{id:13,lv:'A1',de:'Mein Tag',en:'Separable verbs & daily routine',intro:'Some verbs split in two. The prefix jumps to the end of the sentence.',
+{id:17,lv:'A1',de:'Mein Tag',en:'Separable verbs & daily routine',intro:'Some verbs split in two. The prefix jumps to the end of the sentence.',
 body:`<h3>The prefix goes to the end</h3>${tbl([['Verb','Meaning','In a sentence'],['aufstehen','to get up','Ich stehe um 7 Uhr auf.'],['einkaufen','to go shopping','Wir kaufen am Samstag ein.'],['anrufen','to call (phone)','Ich rufe meine Mutter an.'],['fernsehen','to watch TV','Er sieht am Abend fern.'],['ankommen','to arrive','Der Zug kommt um 9 Uhr an.'],['mitkommen','to come along','Kommst du mit?']])}
 <p>With a modal verb the verb stays in one piece at the end: Ich muss früh <b>aufstehen</b>.</p>
 <h3>A day in German</h3>${ex('Ich stehe um sieben Uhr auf.','I get up at seven.')}${ex('Dann frühstücke ich.','Then I have breakfast.')}${ex('Am Nachmittag kaufe ich ein.','In the afternoon I go shopping.')}${ex('Um elf Uhr gehe ich ins Bett.','At eleven I go to bed.')}
@@ -523,7 +638,22 @@ quiz:[{q:'Which is correct?',o:['Ich aufstehe um 6 Uhr.','Ich stehe um 6 Uhr auf
 {q:'Rufst du mich morgen ___?',o:['an','auf','mit'],a:0},
 {t:'type',q:'Wir kaufen am Samstag ___. (einkaufen)',a:['ein'],x:'einkaufen → wir kaufen … ein.'}]},
 
-{id:14,lv:'A1',de:'In der Stadt',en:'In the city & directions',intro:'Find the station, the pharmacy or the right tram stop, and understand the answer.',
+{id:18,lv:'A1',de:'Meine Wohnung',en:'Rooms, furniture & "es gibt"',intro:'Describe your flat or room, and say what there is and what is missing.',
+body:`<h3>The rooms</h3>${tbl([['German','English'],['das Zimmer','room'],['das Schlafzimmer','bedroom'],['das Wohnzimmer','living room'],['die Küche','kitchen'],['das Bad','bathroom'],['der Flur','hallway'],['der Balkon','balcony']])}
+${ex('Meine Wohnung hat zwei Zimmer, eine Küche und ein Bad.','My flat has two rooms, a kitchen and a bathroom.')}${ex('Die Küche ist klein, aber hell.','The kitchen is small but bright.')}
+<h3>There is: es gibt</h3><p><b>es gibt</b> means "there is" or "there are". It takes the accusative, so der becomes einen.</p>${ex('Im Zimmer gibt es einen Schreibtisch und ein Bett.','In the room there is a desk and a bed.')}${ex('Gibt es eine Waschmaschine?','Is there a washing machine?')}${ex('Es gibt keinen Fernseher.','There is no TV.')}
+<h3>Describing your home</h3>${tbl([['German','English'],['hell / dunkel','bright / dark'],['ruhig / laut','quiet / noisy'],['groß / klein','big / small'],['gemütlich','cosy'],['modern','modern']])}
+${ex('Mein Zimmer ist ruhig und gemütlich.','My room is quiet and cosy.')}
+${tip('In many German flats the kitchen is not included. In an advert, EBK (Einbauküche) means there is a fitted kitchen.')}`,
+voc:[['der Flur','hallway'],['das Haus','house'],['das Schlafzimmer','bedroom'],['das Wohnzimmer','living room'],['der Balkon','balcony'],['das Bett','bed'],['der Schrank','wardrobe / cupboard'],['der Schreibtisch','desk'],['das Sofa','sofa'],['das Regal','shelf'],['der Kühlschrank','fridge'],['die Waschmaschine','washing machine'],['es gibt','there is / there are'],['hell','bright'],['ruhig','quiet'],['laut','loud / noisy']],
+quiz:[{q:'"es gibt" means…',o:['there is / there are','it gives','he goes'],a:0},
+{q:'Im Zimmer gibt es ___ Schrank. (der Schrank)',o:['einen','ein','eine'],a:0,x:'es gibt takes the accusative: der → einen.'},
+{q:'Where do you sleep?',o:['im Schlafzimmer','im Bad','in der Küche'],a:0},
+{q:'"ruhig" means…',o:['quiet','noisy','dark'],a:0,noOA:1,say:'ruhig'},
+{q:'Where do you keep milk cold?',o:['im Kühlschrank','im Regal','im Schrank'],a:0},
+{t:'type',q:'Gibt es ___ Balkon? (a – der Balkon)',a:['einen'],x:'der → einen after es gibt.'}]},
+
+{id:19,lv:'A1',de:'In der Stadt',en:'In the city & directions',intro:'Find the station, the pharmacy or the right tram stop, and understand the answer.',
 body:`<h3>Asking the way</h3>${ex('Entschuldigung, wo ist der Bahnhof?','Excuse me, where is the train station?')}${ex('Gehen Sie geradeaus.','Go straight ahead.')}${ex('Dann die erste Straße links.','Then the first street on the left.')}${ex('Der Bahnhof ist neben der Bank.','The station is next to the bank.')}${ex('Ist das weit? – Nein, nur fünf Minuten zu Fuß.','Is it far? – No, only five minutes on foot.')}
 <h3>Getting around</h3>${tbl([['Transport','How to say it'],['bus','mit dem Bus'],['train','mit dem Zug'],['tram','mit der Straßenbahn'],['underground','mit der U-Bahn'],['bike','mit dem Fahrrad'],['on foot','zu Fuß']])}
 ${tip('After mit the article changes: der Bus → mit dem Bus, die U-Bahn → mit der U-Bahn. The Dativ lesson explains why.')}`,
@@ -534,7 +664,91 @@ quiz:[{q:'"geradeaus" means…',o:['left','straight ahead','back'],a:1},
 {q:'"zu Fuß" means…',o:['by bike','on foot','by car'],a:1},
 {q:'You want to ride the bus: "Ich brauche eine ___."',o:['Fahrkarte','Haltestelle','Straße'],a:0}]},
 
-{id:15,lv:'A2',de:'Dativ',en:'The dative',intro:'The dative answers "to whom?" and follows some very common prepositions.',
+{id:20,lv:'A1',de:'Das Wetter',en:'Weather & seasons',intro:'Small talk in Germany often starts with the weather. Learn to talk about it and about the seasons.',
+body:`<h3>How is the weather?</h3>${ex('Wie ist das Wetter heute?','What is the weather like today?')}${ex('Die Sonne scheint.','The sun is shining.')}${ex('Es regnet.','It is raining.')}${ex('Es schneit.','It is snowing.')}${ex('Es ist kalt und windig.','It is cold and windy.')}${ex('Es sind zwanzig Grad.','It is twenty degrees.')}
+${tip('Germany uses Celsius: 0 Grad is freezing, 20 Grad is pleasant and 30 Grad is hot.')}
+<h3>Weather words</h3>${tbl([['German','English'],['sonnig','sunny'],['bewölkt','cloudy'],['windig','windy'],['warm / heiß','warm / hot'],['kühl / kalt','cool / cold'],['der Regen','rain'],['der Schnee','snow']])}
+<h3>The seasons</h3>${tbl([['German','English'],['der Frühling','spring'],['der Sommer','summer'],['der Herbst','autumn'],['der Winter','winter']])}
+<p>Use <b>im</b> with seasons: im Sommer, im Winter.</p>${ex('Im Winter ist es in Deutschland oft kalt und dunkel.','In winter it is often cold and dark in Germany.')}${ex('Im Sommer gehe ich gern schwimmen.','In summer I like to go swimming.')}`,
+voc:[['das Wetter','weather'],['die Sonne','sun'],['der Regen','rain'],['der Schnee','snow'],['der Wind','wind'],['die Wolke','cloud'],['regnen','to rain'],['scheinen','to shine'],['warm','warm'],['kalt','cold'],['heiß','hot'],['der Grad','degree (°C)'],['der Frühling','spring'],['der Sommer','summer'],['der Herbst','autumn'],['der Winter','winter']],
+quiz:[{q:'"Es regnet." means…',o:['It is raining','It is snowing','It is windy'],a:0},
+{q:'Which season comes after der Sommer?',o:['der Herbst','der Frühling','der Winter'],a:0},
+{q:'"Wie ist das Wetter?" means…',o:['What is the weather like?','What time is it?','How are you?'],a:0},
+{q:'"___ Winter ist es kalt." (In winter)',o:['Im','Am','Um'],a:0,keep:1,x:'im with seasons and months.'},
+{q:'30 Grad is…',o:['heiß','kalt','kühl'],a:0},
+{q:'"Die Sonne scheint." means…',o:['The sun is shining','It is raining','The sky is dark'],a:0}]},
+
+{id:21,lv:'A1',de:'Beim Arzt',en:'Body, health & polite commands',intro:'Say what hurts, make an appointment with the doctor and understand what the doctor tells you to do.',
+body:`<h3>The body</h3>${tbl([['German','English'],['der Kopf','head'],['der Hals','throat / neck'],['der Bauch','stomach'],['der Rücken','back'],['der Arm','arm'],['das Bein','leg'],['der Zahn','tooth'],['das Auge','eye']])}
+<h3>What is wrong?</h3>${ex('Was fehlt Ihnen?','What is wrong? (the doctor asks)')}${ex('Ich bin krank.','I am ill.')}${ex('Ich habe Kopfschmerzen.','I have a headache.')}${ex('Ich habe Fieber und Husten.','I have a fever and a cough.')}${ex('Mein Bauch tut weh.','My stomach hurts.')}
+${tip('Add -schmerzen to a body part: Kopfschmerzen (headache), Bauchschmerzen (stomach ache), Halsschmerzen (sore throat).')}
+<h3>Polite commands</h3><p>Doctors give instructions with the <b>Sie</b> form: the verb comes first, then Sie.</p>${tbl([['Verb','Command (Sie)','English'],['nehmen','Nehmen Sie die Tabletten.','Take the tablets.'],['bleiben','Bleiben Sie im Bett.','Stay in bed.'],['trinken','Trinken Sie viel Wasser.','Drink a lot of water.'],['kommen','Kommen Sie am Montag wieder.','Come back on Monday.']])}
+${ex('Ich möchte einen Termin, bitte.','I would like an appointment, please.')}
+${tip('If you are too ill to take an exam, the university usually needs a note from your doctor (ein Attest).')}`,
+voc:[['der Arzt','doctor (male)'],['die Ärztin','doctor (female)'],['krank','ill / sick'],['gesund','healthy'],['der Kopf','head'],['der Bauch','stomach'],['der Rücken','back (body)'],['der Hals','throat / neck'],['das Bein','leg'],['der Arm','arm'],['das Auge','eye'],['die Schmerzen','pain (pl.)'],['das Fieber','fever'],['der Husten','cough'],['die Tablette','tablet / pill'],['wehtun','to hurt']],
+quiz:[{q:'"Ich habe Kopfschmerzen." means…',o:['I have a headache','I have a stomach ache','I have a cold'],a:0},
+{q:'"Ich bin krank." means…',o:['I am ill','I am tired','I am hungry'],a:0},
+{q:'The doctor says: "___ Sie viel Wasser."',o:['Trinken','Trinkt','Trinke'],a:0,x:'Sie-commands: the verb first, then Sie.'},
+{q:'"der Rücken" is…',o:['the back','the leg','the arm'],a:0,noOA:1,say:'der Rücken'},
+{q:'My stomach hurts: "Mein Bauch tut ___."',o:['weh','krank','schmerz'],a:0},
+{q:'Which is a polite command?',o:['Bleiben Sie im Bett.','Sie bleiben im Bett?','Bleiben im Bett Sie.'],a:0}]},
+
+{id:22,lv:'A1',de:'Mit der Bahn',en:'Trains, tickets & travel',intro:'Buy a ticket, find your platform and understand the announcements at the station.',
+body:`<h3>Buying a ticket</h3>${ex('Eine Fahrkarte nach München, bitte.','A ticket to Munich, please.')}${ex('Einfach oder hin und zurück?','One way or return?')}${ex('Wann fährt der nächste Zug nach Köln?','When does the next train to Cologne leave?')}${ex('Muss ich umsteigen?','Do I have to change trains?')}${ex('Von welchem Gleis fährt der Zug?','Which platform does the train leave from?')}
+${tip('Many students get a semester ticket with their university fees. The Deutschlandticket covers local buses, trams and regional trains, but not the fast ICE trains.')}
+<h3>On the timetable</h3>${tbl([['German','English'],['die Abfahrt','departure'],['die Ankunft','arrival'],['das Gleis','platform'],['die Verspätung','delay'],['umsteigen','to change (trains)'],['einfach','one way'],['hin und zurück','return']])}
+<h3>Announcements</h3>${ex('Der Zug hat zehn Minuten Verspätung.','The train is ten minutes late.')}${ex('Der Regionalexpress nach Hamburg fährt heute von Gleis drei ab.','The regional express to Hamburg leaves from platform three today.')}${ex('Nächster Halt: Hauptbahnhof.','Next stop: main station.')}${ex('Wir steigen in Frankfurt um.','We change trains in Frankfurt.')}`,
+voc:[['die Bahn','railway / train'],['das Gleis','platform'],['die Abfahrt','departure'],['die Ankunft','arrival'],['die Verspätung','delay'],['umsteigen','to change (trains)'],['einsteigen','to get on'],['aussteigen','to get off'],['abfahren','to leave / depart'],['einfach','one way / simple'],['hin und zurück','return (ticket)'],['der Hauptbahnhof','main station'],['der Fahrplan','timetable'],['die Reise','trip / journey'],['der Koffer','suitcase'],['nächste','next']],
+quiz:[{q:'"die Verspätung" means…',o:['delay','departure','platform'],a:0,noOA:1,say:'die Verspätung'},
+{q:'You want a return ticket. You say:',o:['hin und zurück','einfach','umsteigen'],a:0},
+{q:'"Muss ich umsteigen?" means…',o:['Do I have to change trains?','Do I have to get off?','Do I have to pay?'],a:0},
+{q:'"Gleis 5" tells you…',o:['the platform','the price','the time'],a:0},
+{q:'"Ankunft" on a board means…',o:['arrival','departure','delay'],a:0,noOA:1,say:'Ankunft'},
+{q:'Der Zug fährt um 9 Uhr ___. (abfahren)',o:['ab','an','auf'],a:0,x:'abfahren is separable: Der Zug fährt … ab.'}]},
+
+{id:23,lv:'A1',de:'Arbeit & Jobs',en:'Jobs, work & student jobs',intro:'Say what you do, talk about jobs and ask about a part-time job.',
+body:`<h3>What do you do?</h3>${ex('Was sind Sie von Beruf?','What is your job? (formal)')}${ex('Ich bin Studentin.','I am a student. (a woman says)')}${ex('Ich bin Ingenieur.','I am an engineer.')}${ex('Ich arbeite als Kellner in einem Café.','I work as a waiter in a café.')}
+${tip('No article before a job: Ich bin Ärztin. Most jobs add -in for women: der Lehrer, die Lehrerin.')}
+<h3>Jobs</h3>${tbl([['Man','Woman','English'],['der Student','die Studentin','student'],['der Lehrer','die Lehrerin','teacher'],['der Ingenieur','die Ingenieurin','engineer'],['der Kellner','die Kellnerin','waiter / waitress'],['der Verkäufer','die Verkäuferin','shop assistant'],['der Arzt','die Ärztin','doctor']])}
+<h3>Student jobs</h3><p>Many international students have a <b>Nebenjob</b> (a part-time job). With a student visa you may only work a limited number of days per year, so check the current rules.</p>${ex('Ich suche einen Nebenjob.','I am looking for a part-time job.')}${ex('Ich arbeite zwanzig Stunden pro Woche.','I work twenty hours a week.')}${ex('Wie viel verdient man pro Stunde?','How much do you earn per hour?')}${ex('Ich habe am Wochenende Zeit.','I have time at the weekend.')}`,
+voc:[['die Arbeit','work'],['der Beruf','job / profession'],['der Job','job'],['der Nebenjob','part-time job'],['die Firma','company'],['der Chef','boss (male)'],['die Chefin','boss (female)'],['der Kollege','colleague (male)'],['die Kollegin','colleague (female)'],['der Lehrer','teacher (male)'],['der Ingenieur','engineer (male)'],['der Kellner','waiter'],['der Verkäufer','shop assistant (male)'],['verdienen','to earn'],['die Stunde','hour'],['das Büro','office']],
+quiz:[{q:'"Was sind Sie von Beruf?" asks about your…',o:['job','age','country'],a:0,noOA:1,say:'Was sind Sie von Beruf?'},
+{q:'Which is the normal way to say your job?',o:['Ich bin Lehrerin.','Ich bin die Lehrerin.','Ich Lehrerin bin.'],a:0,x:'No article before a job.'},
+{q:'der Verkäufer → for a woman:',o:['die Verkäuferin','die Verkäufera','die Verkäuferen'],a:0},
+{q:'"Ich arbeite als Kellner." means…',o:['I work as a waiter','I am looking for a waiter','I work with a waiter'],a:0},
+{q:'"der Nebenjob" is…',o:['a part-time job','a full-time job','a job interview'],a:0},
+{q:'"verdienen" means…',o:['to earn','to serve','to spend'],a:0}]},
+
+{id:24,lv:'A1',de:'Sätze verbinden',en:'Word order & joining sentences',intro:'Make longer sentences: start with a time word, and join ideas with und, aber, oder and denn.',
+body:`<h3>The verb is always second</h3><p>In a German statement the verb is in position 2. If you start with something else, such as a time, the subject moves behind the verb.</p>${tbl([['Position 1','Verb','Rest'],['Ich','lerne','heute Deutsch.'],['Heute','lerne','ich Deutsch.'],['Am Montag','habe','ich einen Kurs.'],['Danach','gehe','ich nach Hause.']])}
+${tip('Think of the verb as the second card in a row. Whatever comes first, the verb stays in place 2.')}
+<h3>und, aber, oder, denn</h3><p>These four words join two sentences and leave the word order as it is.</p>${tbl([['German','English'],['und','and'],['aber','but'],['oder','or'],['denn','because']])}
+${ex('Ich lerne Deutsch, denn ich will in Deutschland studieren.','I learn German because I want to study in Germany.')}${ex('Das Zimmer ist klein, aber es ist billig.','The room is small, but it is cheap.')}${ex('Trinkst du Tee oder Kaffee?','Do you drink tea or coffee?')}
+<h3>Time words at the start</h3>${tbl([['German','English'],['zuerst','first'],['dann','then'],['danach','after that'],['später','later'],['am Ende','at the end']])}
+${ex('Zuerst frühstücke ich, dann gehe ich zur Uni.','First I have breakfast, then I go to university.')}${ex('Leider habe ich heute keine Zeit.','Unfortunately I have no time today.')}`,
+voc:[['und','and'],['aber','but'],['oder','or'],['denn','because (normal word order)'],['zuerst','first'],['dann','then'],['danach','after that'],['später','later'],['jetzt','now'],['immer','always'],['wieder','again'],['auch','also / too'],['noch','still / yet'],['schon','already'],['leider','unfortunately'],['vielleicht','maybe']],
+quiz:[{q:'Which is correct?',o:['Heute lerne ich Deutsch.','Heute ich lerne Deutsch.','Heute ich Deutsch lerne.'],a:0,x:'The verb stays in position 2.'},
+{q:'Which is correct?',o:['Am Montag habe ich einen Kurs.','Am Montag ich habe einen Kurs.','Ich am Montag habe einen Kurs.'],a:0},
+{q:'"denn" means…',o:['because','then','but'],a:0,noOA:1,say:'denn'},
+{q:'Das Zimmer ist klein, ___ es ist billig.',o:['aber','oder','denn'],a:0},
+{q:'Ich lerne Deutsch, ___ ich will in Berlin studieren.',o:['denn','aber','oder'],a:0},
+{q:'"leider" means…',o:['unfortunately','maybe','already'],a:0,noOA:1,say:'leider'}]},
+
+{id:25,lv:'A1',de:'Kurze Nachrichten',en:'Writing short messages & invitations',intro:'In the A1 exam, and in real life, you write short messages: invite someone, say yes or no, and ask for information.',
+body:`<h3>How to start and end</h3>${tbl([['German','When'],['Liebe Anna,','a friend (woman)'],['Lieber Tom,','a friend (man)'],['Hallo Max,','a friend, informal'],['Sehr geehrte Frau Weber,','formal, to a woman'],['Sehr geehrter Herr Wagner,','formal, to a man'],['Viele Grüße','friendly ending'],['Mit freundlichen Grüßen','formal ending']])}
+<h3>Inviting someone</h3>${ex('Ich habe am Samstag Geburtstag.','It is my birthday on Saturday.')}${ex('Ich mache eine Party. Hast du Zeit?','I am having a party. Do you have time?')}${ex('Kannst du einen Salat mitbringen?','Can you bring a salad?')}
+<h3>Saying yes or no</h3>${ex('Vielen Dank für die Einladung!','Thank you very much for the invitation!')}${ex('Ich komme gern.','I would love to come.')}${ex('Leider kann ich nicht kommen, denn ich muss arbeiten.','Unfortunately I cannot come because I have to work.')}${ex('Herzlichen Glückwunsch zum Geburtstag!','Happy birthday!')}
+<h3>A model message</h3><div class="pass"><p>Liebe Sara,<br>vielen Dank für die Einladung! Ich komme gern. Ich bringe einen Kuchen mit. Wann soll ich kommen?<br>Viele Grüße<br>Karim</p><button type="button" class="btn ghost sm" data-say="Liebe Sara, vielen Dank für die Einladung! Ich komme gern. Ich bringe einen Kuchen mit. Wann soll ich kommen? Viele Grüße, Karim">${SPK} Listen to the message</button></div>
+${tip('In the exam, answer all three points of the task, write about 30 words, and do not forget the greeting and the ending.')}`,
+voc:[['die Nachricht','message'],['die E-Mail','e-mail'],['die Einladung','invitation'],['einladen','to invite'],['die Party','party'],['der Geburtstag','birthday'],['feiern','to celebrate'],['mitbringen','to bring along'],['der Kuchen','cake'],['das Geschenk','present / gift'],['zusagen','to accept (an invitation)'],['absagen','to cancel / say no'],['lieb','dear / kind'],['Viele Grüße','Best wishes'],['Herzlichen Glückwunsch','congratulations'],['vielen Dank','thank you very much']],
+quiz:[{q:'You write to your friend Tom. You start:',o:['Lieber Tom,','Liebe Tom,','Sehr geehrter Tom,'],a:0,x:'Lieber for a man, Liebe for a woman.'},
+{q:'A formal e-mail ends with…',o:['Mit freundlichen Grüßen','Viele Grüße','Tschüss'],a:0},
+{q:'"Ich komme gern." means…',o:['I would love to come','I cannot come','I often come'],a:0},
+{q:'"die Einladung" is…',o:['the invitation','the party','the present'],a:0},
+{q:'You cannot come. You write:',o:['Leider kann ich nicht kommen.','Ich komme gern.','Vielen Dank, ich komme.'],a:0},
+{q:'You write to your professor, Frau Weber:',o:['Sehr geehrte Frau Weber,','Liebe Frau Weber,','Hallo Weber,'],a:0}]},
+
+{id:26,lv:'A2',de:'Dativ',en:'The dative',intro:'The dative answers "to whom?" and follows some very common prepositions.',
 body:`<h3>The articles</h3>${tbl([['','Nominative','Dative'],['masculine','der / ein','<b>dem / einem</b>'],['feminine','die / eine','<b>der / einer</b>'],['neuter','das / ein','<b>dem / einem</b>'],['plural','die','<b>den</b> (+ n on the noun)']])}
 <h3>Always dative after these prepositions</h3><p><b>aus, bei, mit, nach, seit, von, zu</b>. Short forms: zu + dem = <b>zum</b>, zu + der = <b>zur</b>, von + dem = <b>vom</b>, bei + dem = <b>beim</b>.</p>
 ${ex('Ich gebe dem Professor das Formular.','I give the form to the professor.')}${ex('Ich wohne bei einer Familie.','I live with a family.')}${ex('Ich fahre zur Uni.','I am going to the university.')}${ex('Seit einem Jahr lerne ich Deutsch.','I have been learning German for a year.')}
@@ -547,7 +761,21 @@ quiz:[{q:'Ich fahre mit ___ Fahrrad. (das Fahrrad)',o:['das','dem','den'],a:1,ke
 {q:'Ich lerne ___ zwei Jahren Deutsch.',o:['seit','für','vor'],a:0,x:'seit + dative for something that started in the past and is still going on.'},
 {q:'Der Laptop gehört ___. (him)',o:['ihn','ihm','er'],a:1}]},
 
-{id:16,lv:'A2',de:'Perfekt',en:'Talking about the past',intro:'In spoken German almost all past events use the Perfekt: haben or sein plus a past participle.',
+{id:27,lv:'A2',de:'Wo? Wohin?',en:'Prepositions of place',intro:'Say where things are and where you put them. Nine prepositions take the dative for "where?" and the accusative for "where to?".',
+body:`<h3>The nine prepositions</h3>${tbl([['German','English'],['in','in / into'],['an','at / on (a wall)'],['auf','on (top of)'],['unter','under'],['über','above / over'],['vor','in front of'],['hinter','behind'],['neben','next to'],['zwischen','between']])}
+<h3>Wo? Use the dative</h3><p>No movement, just a place: use the dative.</p>${ex('Das Buch liegt auf dem Tisch.','The book is on the table.')}${ex('Die Lampe steht neben dem Bett.','The lamp is next to the bed.')}${ex('Ich bin in der Bibliothek.','I am in the library.')}
+<h3>Wohin? Use the accusative</h3><p>Movement to a place: use the accusative.</p>${ex('Ich lege das Buch auf den Tisch.','I put the book on the table.')}${ex('Ich gehe in die Bibliothek.','I am going to the library.')}${ex('Wir hängen das Bild an die Wand.','We hang the picture on the wall.')}
+${tbl([['Wo? (dative)','Wohin? (accusative)'],['im Kino','ins Kino'],['auf dem Tisch','auf den Tisch'],['in der Stadt','in die Stadt'],['am Fenster','ans Fenster']])}
+${tip('Verb pairs help: liegen (be lying) and legen (put down), stehen (be standing) and stellen (stand something up). hängen works for both.')}`,
+voc:[['wohin','where to'],['auf','on'],['unter','under'],['über','above / over'],['vor','in front of / before'],['hinter','behind'],['neben','next to'],['zwischen','between'],['liegen','to lie (be lying)'],['legen','to put (lay down)'],['stehen','to stand'],['stellen','to put (stand up)'],['hängen','to hang'],['die Wand','wall'],['das Bild','picture'],['das Kino','cinema']],
+quiz:[{q:'Das Buch liegt auf ___ Tisch. (Wo?)',o:['dem','den','der'],a:0,keep:1},
+{q:'Ich lege das Buch auf ___ Tisch. (Wohin?)',o:['dem','den','der'],a:1,keep:1},
+{q:'Ich gehe in ___ Stadt. (Wohin?)',o:['die','der','dem'],a:0},
+{q:'"zwischen" means…',o:['between','behind','under'],a:0,noOA:1,say:'zwischen'},
+{q:'Wo ist die Katze? Sie ist ___ dem Sofa. (under)',o:['unter','über','neben'],a:0},
+{q:'in + das = ?',o:['ins','im','in'],a:0,x:'in das = ins (Wohin?), in dem = im (Wo?).'}]},
+
+{id:28,lv:'A2',de:'Perfekt',en:'Talking about the past',intro:'In spoken German almost all past events use the Perfekt: haben or sein plus a past participle.',
 body:`<h3>haben / sein in position 2, participle at the end</h3>${ex('Ich habe gestern Deutsch gelernt.','I studied German yesterday.')}${ex('Wir sind nach Berlin gefahren.','We went to Berlin.')}${ex('Hast du schon gegessen?','Have you eaten yet?')}${ex('Ich bin um sechs Uhr aufgestanden.','I got up at six.')}
 <h3>Building the participle</h3>${tbl([['Type','Rule','Examples'],['regular','ge + stem + t','machen → gemacht, lernen → gelernt, kaufen → gekauft'],['irregular','ge + stem + en (stem often changes)','essen → gegessen, trinken → getrunken, schreiben → geschrieben'],['-ieren','no ge','studieren → studiert'],['separable','ge in the middle','einkaufen → eingekauft, aufstehen → aufgestanden']])}
 <h3>haben or sein?</h3><p>Use <b>sein</b> for movement from A to B and change of state: gehen → ist gegangen, fahren → ist gefahren, fliegen → ist geflogen, kommen → ist gekommen. Also bleiben → ist geblieben. Almost all other verbs use <b>haben</b>.</p>
@@ -555,12 +783,41 @@ ${tip('For sein and haben themselves, Germans usually say ich war (I was) and ic
 voc:[['gestern','yesterday'],['letzte Woche','last week'],['gemacht','done / made'],['gelernt','learned'],['gegessen','eaten'],['getrunken','drunk'],['gefahren','gone (by vehicle)'],['gegangen','gone (on foot)'],['geflogen','flown'],['geschrieben','written'],['ich war','I was'],['ich hatte','I had']],
 quiz:[{q:'Ich ___ gestern Pizza gegessen.',o:['bin','habe','hat'],a:1},
 {q:'Wir ___ nach Hamburg geflogen.',o:['haben','sind','hat'],a:1,x:'Movement from A to B → sein.'},
-{q:'Past participle of "studieren":',o:['gestudiert','studiert','studieren'],a:1,x:'-ieren verbs have no ge-.'},
+{c:1,q:'Past participle of "studieren":',o:['gestudiert','studiert','studieren'],a:1,x:'-ieren verbs have no ge-.'},
 {q:'Past participle of "einkaufen":',o:['geeinkauft','eingekauft','einkaufte'],a:1},
 {q:'"Ich war in Berlin." means…',o:['I am in Berlin','I was in Berlin','I will be in Berlin'],a:1},
 {t:'type',q:'Ich habe einen Brief ___. (schreiben)',a:['geschrieben'],x:'schreiben → geschrieben.'}]},
 
-{id:17,lv:'A2',de:'An der Uni',en:'At the university',intro:'The words and phrases you need in your first weeks as a student in Germany.',
+{id:29,lv:'A2',de:'weil & dass',en:'Because, that, if: verb at the end',intro:'Give reasons and say what you think. After weil, dass and wenn the verb moves to the very end.',
+body:`<h3>weil: because</h3><p>After <b>weil</b> the verb goes to the end of the sentence.</p>${ex('Ich lerne Deutsch, weil ich in Deutschland studieren will.','I learn German because I want to study in Germany.')}${ex('Ich komme nicht, weil ich krank bin.','I am not coming because I am ill.')}${ex('Warum bist du müde? – Weil ich spät ins Bett gegangen bin.','Why are you tired? – Because I went to bed late.')}
+${tip('denn and weil both mean because. denn keeps the normal order: …, denn ich bin krank. weil sends the verb to the end: …, weil ich krank bin.')}
+<h3>dass: that</h3>${ex('Ich glaube, dass der Kurs gut ist.','I think that the course is good.')}${ex('Er sagt, dass er morgen kommt.','He says that he is coming tomorrow.')}${ex('Ich weiß, dass die Prüfung schwer ist.','I know that the exam is difficult.')}
+<h3>wenn: if / when</h3>${ex('Wenn ich Zeit habe, komme ich mit.','If I have time, I will come along.')}${ex('Ruf mich an, wenn du ankommst.','Call me when you arrive.')}
+<p>When the sentence starts with the wenn part, the next verb comes straight after the comma: Wenn ich Zeit habe, <b>komme</b> ich mit.</p>
+${tbl([['Main part','Joining word','… verb at the end'],['Ich bleibe zu Hause,','weil','ich krank bin.'],['Ich glaube,','dass','das richtig ist.'],['Ich helfe dir,','wenn','ich Zeit habe.']])}`,
+voc:[['weil','because (verb at the end)'],['dass','that'],['wenn','if / when'],['glauben','to believe / think'],['wissen','to know'],['sagen','to say'],['denken','to think'],['hoffen','to hope'],['vergessen','to forget'],['müde','tired'],['schwer','difficult / heavy'],['leicht','easy / light'],['wichtig','important'],['richtig','correct'],['falsch','wrong'],['der Grund','reason']],
+quiz:[{q:'Which is correct?',o:['…, weil ich krank bin.','…, weil ich bin krank.','…, weil bin ich krank.'],a:0,x:'After weil the verb goes to the end.'},
+{q:'Ich glaube, dass der Kurs gut ___.',o:['ist','sein','bin'],a:0},
+{q:'Which joining word keeps the normal word order?',o:['denn','weil','dass'],a:0},
+{q:'Wenn ich Zeit habe, ___ ich mit.',o:['komme','kommst','kommen'],a:0},
+{q:'"Ich weiß, dass…" means…',o:['I know that…','I think that…','I say that…'],a:0},
+{t:'type',q:'Ich bleibe zu Hause, weil ich müde ___. (sein)',a:['bin'],x:'weil sends the verb to the end: weil ich müde bin.'}]},
+
+{id:30,lv:'A2',de:'Vergleiche',en:'Comparing: bigger, the biggest',intro:'Compare cities, flats and prices: groß, größer, am größten.',
+body:`<h3>Bigger than: -er + als</h3><p>Add <b>-er</b> to the adjective and use <b>als</b> (than).</p>${ex('Berlin ist größer als München.','Berlin is bigger than Munich.')}${ex('Das Zimmer ist billiger als die Wohnung.','The room is cheaper than the flat.')}${ex('Der Zug ist schneller als der Bus.','The train is faster than the bus.')}
+<h3>The biggest: am …sten</h3>${tbl([['Adjective','Comparative','Superlative'],['billig','billiger','am billigsten'],['schnell','schneller','am schnellsten'],['alt','älter','am ältesten'],['groß','größer','am größten'],['gut','besser','am besten'],['viel','mehr','am meisten'],['gern','lieber','am liebsten']])}
+${ex('Am liebsten trinke ich Tee.','Most of all I like drinking tea.')}
+${tip('Short words often get an umlaut: alt → älter, jung → jünger, groß → größer. gut, viel and gern are irregular, so learn them by heart.')}
+<h3>As … as: so … wie</h3>${ex('Köln ist nicht so groß wie Berlin.','Cologne is not as big as Berlin.')}${ex('Mein Bruder ist so alt wie ich.','My brother is as old as me.')}`,
+voc:[['als','than'],['so … wie','as … as'],['besser','better'],['am besten','best'],['mehr','more'],['lieber','rather (I prefer)'],['schnell','fast'],['langsam','slow'],['kurz','short'],['jung','young'],['neu','new'],['hoch','high'],['die Großstadt','big city'],['das Dorf','village'],['der Preis','price'],['die Qualität','quality']],
+quiz:[{q:'Berlin ist größer ___ Hamburg.',o:['als','wie','dann'],a:0},
+{q:'gut → ___',o:['besser','guter','güter'],a:0,x:'gut, besser, am besten.'},
+{q:'Köln ist nicht so groß ___ Berlin.',o:['wie','als','so'],a:0},
+{q:'alt → ___',o:['älter','alter','altest'],a:0},
+{q:'"Am liebsten trinke ich Tee." means…',o:['Most of all I like drinking tea','I drink tea every day','I would like some tea'],a:0},
+{t:'type',q:'Der Zug ist ___ als der Bus. (schnell)',a:['schneller']}]},
+
+{id:31,lv:'A2',de:'An der Uni',en:'At the university',intro:'The words and phrases you need in your first weeks as a student in Germany.',
 body:`<h3>First weeks</h3><p>After you move into a flat you register your address (<b>die Anmeldung</b>) at the local Bürgeramt, usually within two weeks. You enrol at the university (<b>sich einschreiben</b>) and need proof of health insurance (<b>die Krankenversicherung</b>).</p>
 <h3>Useful sentences</h3>${ex('Ich studiere Informatik an der TU Berlin.','I study computer science at TU Berlin.')}${ex('Ich bin im ersten Semester.','I am in my first semester.')}${ex('Wann beginnt die Vorlesung?','When does the lecture start?')}${ex('Wo ist die Bibliothek?','Where is the library?')}${ex('Ich möchte mich anmelden.','I would like to register.')}${ex('Können Sie das bitte wiederholen?','Could you repeat that, please?')}${ex('Können Sie bitte langsamer sprechen?','Could you speak more slowly, please?')}
 ${tip('Professors are addressed with Sie and their title: Guten Tag, Frau Professorin Weber / Herr Professor Wagner.')}`,
@@ -571,7 +828,7 @@ quiz:[{q:'"die Mensa" is…',o:['the lecture hall','the university canteen','the
 {q:'"Ich bin im ersten Semester" means…',o:['I am in my first semester','I am in my first school year','I have one seminar'],a:0},
 {q:'What is "die Krankenversicherung"?',o:['hospital','health insurance','sick note'],a:1}]},
 
-{id:18,lv:'A2',de:'Wohnung suchen',en:'Finding a room',intro:'Most students live in a WG (shared flat) or a student residence. Here is how to read the ads and reply.',
+{id:32,lv:'A2',de:'Wohnung suchen',en:'Finding a room',intro:'Most students live in a WG (shared flat) or a student residence. Here is how to read the ads and reply.',
 body:`<h3>Reading a room advert</h3>${tbl([['Ad text','Meaning'],['WG-Zimmer, 18 m²','room in a shared flat, 18 square metres'],['möbliert','furnished'],['Kaltmiete 350 €','rent without heating and utilities'],['Warmmiete 450 €','rent including heating and utilities'],['Nebenkosten','extra costs: heating, water, rubbish'],['Kaution: 2 Monatsmieten','deposit: two months of rent'],['ab sofort','available immediately'],['ab 1.10.','from 1 October']])}
 <h3>Writing to the landlord or flatmates</h3>${ex('Ist das Zimmer noch frei?','Is the room still available?')}${ex('Wie hoch ist die Warmmiete?','How much is the rent including utilities?')}${ex('Wann kann ich das Zimmer besichtigen?','When can I view the room?')}${ex('Ich interessiere mich für das Zimmer.','I am interested in the room.')}
 ${tip('Keep your first message short and friendly: Hallo, ich heiße …, ich bin 22 und studiere ab Oktober in Köln. Ist das Zimmer noch frei? Viele Grüße')}`,
@@ -586,7 +843,7 @@ quiz:[{q:'"Warmmiete" includes…',o:['only the room','rent plus heating and uti
 const SENT=[['Ich lerne jeden Tag Deutsch','I learn German every day',['Jeden Tag lerne ich Deutsch']],['Wo ist der Bahnhof','Where is the train station?'],['Ich möchte einen Kaffee','I would like a coffee'],['Wir wohnen in Berlin','We live in Berlin'],['Kannst du mir helfen','Can you help me?'],['Ich stehe um sieben Uhr auf','I get up at seven',['Um sieben Uhr stehe ich auf']],['Morgen muss ich arbeiten','Tomorrow I have to work',['Ich muss morgen arbeiten']],['Ich habe gestern Pizza gegessen','I ate pizza yesterday',['Gestern habe ich Pizza gegessen']],['Die Vorlesung beginnt am Montag','The lecture starts on Monday',['Am Montag beginnt die Vorlesung']],['Mein Bruder studiert Informatik','My brother studies computer science'],['Ich bin nach München gefahren','I went to Munich'],['Wie viel kostet das Zimmer','How much does the room cost?'],['Ich fahre mit dem Bus zur Uni','I take the bus to university',['Mit dem Bus fahre ich zur Uni']],['Heute habe ich keine Zeit','Today I have no time',['Ich habe heute keine Zeit']],['Woher kommst du','Where are you from?'],['Das Zimmer ist leider nicht frei','Unfortunately the room is not available',['Leider ist das Zimmer nicht frei']]];
 
 /* sounds-like hints for the first lessons (capitals = stressed part) */
-const PRON={'das Wasser':'dahs VAH-ser','der Vogel':'dair FOH-gel','der Zug':'dair TSOOK','ja':'yah','nein':'nine','die Schule':'dee SHOO-leh','die Straße':'dee SHTRAH-seh','der Wein':'dair VINE','der Brief':'dair BREEF','Deutsch':'DOYTCH',
+const PRON={'buchstabieren':'bookh-shtah-BEE-ren','der Buchstabe':'dair BOOKH-shtah-beh','das Wasser':'dahs VAH-ser','der Vogel':'dair FOH-gel','der Zug':'dair TSOOK','ja':'yah','nein':'nine','die Schule':'dee SHOO-leh','die Straße':'dee SHTRAH-seh','der Wein':'dair VINE','der Brief':'dair BREEF','Deutsch':'DOYTCH',
 'Hallo':'HAH-loh','Guten Morgen':'GOO-ten MOR-gen','Guten Tag':'GOO-ten TAHK','Guten Abend':'GOO-ten AH-bent','Tschüss':'CHUESS (ü: say "ee" with round lips)','Auf Wiedersehen':'owf VEE-der-zay-en','Danke':'DAHN-keh','Bitte':'BIT-teh','Entschuldigung':'ent-SHOOL-dee-goong','Freut mich':'FROYT mikh',
 'eins':'AYNS','zwei':'TSVY','drei':'DRY','vier':'FEER','fünf':'FUENF (ü)','sechs':'ZEKS','sieben':'ZEE-ben','acht':'AHKHT','neun':'NOYN','zehn':'TSAYN','zwanzig':'TSVAHN-tsikh','hundert':'HOON-dert',
 'ich':'ikh','du':'doo','er':'air','sie':'zee','es':'ess','wir':'veer','ihr':'eer','Sie':'zee'};
@@ -594,13 +851,21 @@ const PRON={'das Wasser':'dahs VAH-ser','der Vogel':'dair FOH-gel','der Zug':'da
 const TERMS={4:[['pronoun','a short word used instead of a name: I, you, he, she, we, they'],['verb','a word for an action or a state: to be, to have, to learn'],['conjugate','change the end of a verb to match the person: ich bin, du bist, er ist']],
 5:[['noun','a word for a thing, person, place or idea: table, mother, Berlin, time'],['article','the little word before a noun: the (der/die/das) or a (ein/eine)'],['gender','German sorts nouns into three groups: masculine, feminine and neuter. It is grammar, not biology']],
 6:[['infinitive','the dictionary form of a verb: lernen (to learn)'],['stem','the infinitive without -en: lern-'],['ending','what you add to the stem: -e, -st, -t…']],
-7:[['negation','saying "no" or "not"']],
-8:[['possessive','a word that shows who owns something: my, your, his, her']],
-11:[['subject','the person or thing doing the action: <b>Ich</b> kaufe Brot.'],['object','the person or thing the action happens to: Ich kaufe <b>Brot</b>.'],['case','German changes articles depending on the job a noun does. Nominative = subject, accusative = object']],
-12:[['modal verb','a helper verb that adds meaning to another verb: can, must, want'],['sentence bracket','German puts the helper verb second and the main verb at the very end']],
-13:[['prefix','a small piece at the start of a word: <b>auf</b>stehen'],['separable','the prefix breaks off and moves to the end of the sentence']],
-15:[['indirect object','the person who receives something: I give <b>the professor</b> the form'],['preposition','a small word for place, time or direction: with, to, from, at']],
-16:[['past participle','the verb form used for the past: gemacht (done), gegessen (eaten)'],['auxiliary','the helper verb haben or sein, placed in position 2']]};
+8:[['negation','saying "no" or "not"']],
+9:[['possessive','a word that shows who owns something: my, your, his, her']],
+15:[['subject','the person or thing doing the action: <b>Ich</b> kaufe Brot.'],['object','the person or thing the action happens to: Ich kaufe <b>Brot</b>.'],['case','German changes articles depending on the job a noun does. Nominative = subject, accusative = object']],
+16:[['modal verb','a helper verb that adds meaning to another verb: can, must, want'],['sentence bracket','German puts the helper verb second and the main verb at the very end']],
+17:[['prefix','a small piece at the start of a word: <b>auf</b>stehen'],['separable','the prefix breaks off and moves to the end of the sentence']],
+26:[['indirect object','the person who receives something: I give <b>the professor</b> the form'],['preposition','a small word for place, time or direction: with, to, from, at']],
+28:[['past participle','the verb form used for the past: gemacht (done), gegessen (eaten)'],['auxiliary','the helper verb haben or sein, placed in position 2']],
+10:[['singular','just one: a book'],['plural','more than one: two books']],
+12:[['stem-changing verb','a verb whose vowel changes with du and er: fahren → du fährst']],
+14:[['adjective','a word that describes a noun: big, red, expensive']],
+21:[['imperative','the form for instructions: Take the tablets! In German: Nehmen Sie die Tabletten!']],
+24:[['word order','the place each word has in a sentence'],['conjunction','a word that joins two sentences: and, but, or, because']],
+27:[['location','where something is: Wo?'],['direction','where something goes: Wohin?']],
+29:[['main clause','a sentence that makes sense on its own: Ich bleibe zu Hause.'],['subordinate clause','a part that cannot stand alone. It starts with weil, dass or wenn, and its verb goes to the end']],
+30:[['comparative','the -er form for comparing two things: bigger, cheaper'],['superlative','the "most" form: the biggest, the cheapest']]};
 const EXAM=(()=>{
  const H='Hören',R='Lesen',G='Grammatik',W='Schreiben';
  const t1='<p><b>E-Mail</b><br>Liebe Sara,<br>ich bin jetzt seit zwei Wochen in Köln. Meine Wohnung ist klein, aber sehr hell. Ich wohne in einer WG mit zwei Studenten aus Spanien. Die Uni beginnt am 1. Oktober. Am Wochenende möchte ich den Dom besuchen. Kommst du mit?<br>Viele Grüße, Lena</p>';
@@ -638,6 +903,8 @@ const allVoc=L.flatMap(l=>l.voc.map(v=>({de:v[0],en:v[1],l:l.id})));
 const EN=[...new Set(allVoc.map(v=>v.en))],DE=[...new Set(allVoc.map(v=>v.de))];
 L.forEach(l=>l.quiz.forEach((q,i)=>q.k=l.id+'-'+i));
 const pool=L.flatMap(l=>l.quiz.map(q=>({...q,lid:l.id,lv:l.lv})));
+L.forEach(l=>{let k=0;l.body=l.body.replace(/<table/g,()=>`<table data-t="${l.id}-${k++}"`)});
+const PHR=L.map(l=>{const r=[];l.body.replace(/class="sp" data-say="([^"]+)"[\s\S]*?<b>([^<]*)<\/b><br><small>([^<]*)<\/small>/g,(m,say,de,en)=>{r.push({say,de,en});return m});return r});
 const SPITEMS=L.map(l=>{const r=[];l.body.replace(/class="sp" data-say="([^"]+)"[\s\S]*?<small>([^<]*)<\/small>/g,(m,de,en)=>{if(!/[–…]/.test(de)&&de.split(' ').length<=7)r.push({w:de,en,l:l.id});return m});return r});
 const NOSAY=['ich','du','er','sie','es','wir','ihr','Sie','mich','ihn','mir','dir','kein','nicht','halb','Bitte'];
 function speakFor(ids,n){const ex=shuffle(SPITEMS.filter((_,k)=>ids.includes(k+1)).flat()),vo=shuffle(allVoc.filter(v=>ids.includes(v.l)&&!/[…\/(]/.test(v.de+v.en)&&!NOSAY.includes(v.de)));const out=[];
@@ -645,15 +912,21 @@ function speakFor(ids,n){const ex=shuffle(SPITEMS.filter((_,k)=>ids.includes(k+1
   else if(vo.length){const v=vo.pop();out.push({t:'speak',mode:'tr',lid:v.l,w:v.de,mean:v.en,q:'Say it in German:<span class="say-big">'+v.en+'</span>',x:v.de+' = '+v.en})}}
  return out}
 const pronH=de=>PRON[de]?`<span class="pron">sounds like: ${PRON[de]}</span>`:'';
-const nouns=allVoc.filter(v=>/^(der|die|das) /.test(v.de)&&!/pl\./.test(v.en)).map(v=>{const[a,...w]=v.de.split(' ');return{a,w:w.join(' '),en:v.en}});
+const nouns=allVoc.filter(v=>/^(der|die|das) /.test(v.de)&&!/pl\./.test(v.en)).map(v=>{const[a,...w]=v.de.split(' ');return{a,w:w.join(' '),en:v.en,l:v.l}});
 function three(c,src){const o=[c];let n=0;while(o.length<3&&n++<200){const x=src[Math.floor(Math.random()*src.length)];if(!o.includes(x))o.push(x)}return{o,a:0}}
 function vocabQ(v){return Math.random()<.5?{q:`What does <b>${artH(v.de)}</b> mean?`,say:v.de,...three(v.en,EN),x:`${v.de} = ${v.en}`}:{q:`How do you say "${v.en}" in German?`,...three(v.de,DE),x:`${v.en} = ${v.de}`}}
 
 /* ---------- state ---------- */
 const KEY='deutschweg-v1';
 let S={};try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-const FRESH=()=>({rev:{},cp:{},xp:0,done:{},streak:0,maxStreak:0,last:'',cards:{},best:{},daily:'',badges:[],deck:0,miss:[],goal:30,dxp:{d:'',x:0},slow:false,seen:false});
-S={...FRESH(),...S};
+const FRESH=()=>({v:3,onb:0,lp:{},rev:{},cp:{},xp:0,done:{},streak:0,maxStreak:0,last:'',cards:{},best:{},daily:'',badges:[],deck:0,miss:[],goal:30,dxp:{d:'',x:0},slow:false,seen:false});
+const OLD=S&&S.xp!=null&&!S.v;S={...FRESH(),...S};
+/* version 2 swapped lessons 1 and 2 (greetings first) and added 3 questions at the start of the alphabet quiz */
+if(OLD){const sw=o=>{if(!o)return;const a=o[1],b=o[2];delete o[1];delete o[2];if(b!==undefined)o[1]=b;if(a!==undefined)o[2]=a};sw(S.done);sw(S.rev);
+ S.miss=(S.miss||[]).map(k=>/^1-/.test(k)?'2-'+(+k.slice(2)+3):/^2-/.test(k)?'1-'+k.slice(2):k);if(S.deck===1)S.deck=2;else if(S.deck===2)S.deck=1;S.v=2;S.onb=1}
+/* version 3 added 14 new lessons in between, so the old lesson numbers move */
+if(S.v===2){const MV={"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":8,"8":9,"9":11,"10":13,"11":15,"12":16,"13":17,"14":19,"15":26,"16":28,"17":31,"18":32},mv=o=>{if(!o)return o;const n={};for(const k in o)n[MV[k]||k]=o[k];return n};S.done=mv(S.done);S.rev=mv(S.rev);S.lp=mv(S.lp);
+ S.miss=(S.miss||[]).map(k=>{const[a,b]=k.split('-');return MV[a]?MV[a]+'-'+b:k});if(MV[S.deck])S.deck=MV[S.deck];const c=S.cp||{};S.cp={};if(c[1])S.cp[1]=c[1];if(c[2])S.cp[2]=c[2];S.v=3}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const day=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return day(d)};
@@ -664,8 +937,9 @@ const PASS=80;
 const passed=id=>(S.done[id]||0)>=PASS;
 const dc=()=>L.filter(l=>passed(l.id)).length;
 const nextL=()=>L.find(l=>!passed(l.id))||L[L.length-1];
+const reached=()=>{const n=nextL().id;return L.filter(l=>l.id<=n||passed(l.id)).map(l=>l.id)};
 /* revision: checkpoints after every few lessons + spaced review of each finished lesson */
-const CPS=[[1,1,3],[2,4,6],[3,7,10],[4,11,14],[5,15,18]].map(([n,a,b])=>({n,a,b,ids:L.filter(l=>l.id>=a&&l.id<=b).map(l=>l.id)}));
+const CPS=[[1,1,3],[2,4,6],[3,7,10],[4,11,14],[5,15,18],[6,19,22],[7,23,25],[8,26,28],[9,29,32]].map(([n,a,b])=>({n,a,b,ids:L.filter(l=>l.id>=a&&l.id<=b).map(l=>l.id)}));
 const cpOk=n=>(S.cp[n]||0)>=PASS;
 const cpAfter=id=>CPS.find(c=>c.b===id);
 function nextStep(){for(const l of L){if(!passed(l.id))return{l};const c=cpAfter(l.id);if(c&&!cpOk(c.n))return{c}}return{l:L[L.length-1],all:1}}
@@ -681,7 +955,7 @@ function warmQs(id){const prev=pool.filter(q=>q.lid===id-1),miss=pool.filter(q=>
  const a=shuffle(prev).slice(0,2),b=shuffle(miss.filter(q=>!a.includes(q))).concat(shuffle(older))[0]||shuffle(allVoc.filter(v=>v.l<id)).slice(0,1).map(vocabQ)[0];return a.concat(b?[b]:[])}
 function perLesson(r,ids){return ids.map(id=>{const x=r.res.filter(y=>y.q.lid===id),ok=x.filter(y=>y.ok).length;return{id,ok,n:x.length,pct:x.length?Math.round(ok/x.length*100):100}})}
 const lbars=pl=>pl.map(p=>{const l=L.find(x=>x.id===p.id);return`<div class="sbar wide"><span>${l.id}. ${l.de}</span><div class="bt"><i style="width:${p.pct}%"></i></div><b>${p.ok}/${p.n}</b></div>`}).join('');
-const BADGES=[['1','Erster Schritt','Finish your first lesson',()=>dc()>=1],['5','Fünf Lektionen','Finish 5 lessons',()=>dc()>=5],['A1','A1 complete','Finish lessons 1–14',()=>L.filter(l=>l.lv==='A1').every(l=>passed(l.id))],['★','Gutes Gedächtnis','Pass a revision checkpoint',()=>CPS.some(c=>cpOk(c.n))],['A2','Alle Lektionen','Finish all 18 lessons',()=>dc()>=18],['7','Eine Woche','Keep a 7-day streak',()=>(S.maxStreak||0)>=7],['500','500 XP','Earn 500 XP',()=>S.xp>=500],['50','Wortschatz','Learn 50 flashcards (box 3+)',()=>Object.values(S.cards).filter(b=>b>=3).length>=50],['20','Blitzschnell','Score 20+ in der-die-das blitz',()=>(S.best.blitz||0)>=20],['✓','Bestanden','Pass the A1 practice exam',()=>(S.best.exam||0)>=PASS]];
+const BADGES=[['1','Erster Schritt','Finish your first lesson',()=>dc()>=1],['5','Fünf Lektionen','Finish 5 lessons',()=>dc()>=5],['A1','A1 complete','Finish all A1 lessons (1–25)',()=>L.filter(l=>l.lv==='A1').every(l=>passed(l.id))],['★','Gutes Gedächtnis','Pass a revision checkpoint',()=>CPS.some(c=>cpOk(c.n))],['A2','Alle Lektionen','Finish all '+L.length+' lessons',()=>dc()>=L.length],['7','Eine Woche','Keep a 7-day streak',()=>(S.maxStreak||0)>=7],['500','500 XP','Earn 500 XP',()=>S.xp>=500],['50','Wortschatz','Learn 50 flashcards (box 3+)',()=>Object.values(S.cards).filter(b=>b>=3).length>=50],['20','Blitzschnell','Score 20+ in der-die-das blitz',()=>(S.best.blitz||0)>=20],['✓','Bestanden','Pass the A1 practice exam',()=>(S.best.exam||0)>=PASS]];
 
 function hud(){$('#hl').textContent=lvl();$('#hx').textContent=S.xp;$('#hs').textContent=streak();const b=$('#rvb'),n=dueIds().length;if(b){b.textContent=n;b.hidden=!n}}
 function toast(m){const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
@@ -694,8 +968,15 @@ function addXP(n,ev){const b=lvl();S.xp+=n;touch();
  save();hud();if(n>0)pop('+'+n+' XP',ev);if(lvl()>b){confetti();toast('Level up! You are now level '+lvl())}}
 
 /* ---------- speech ---------- */
-let VO=null;const TTS='speechSynthesis' in window;
-function voices(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}
+let VO=null,VCHK=false;const TTS='speechSynthesis' in window;
+function voices(){const v=speechSynthesis.getVoices();VO=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null;updVoiceNote()}
+setTimeout(()=>{VCHK=true;updVoiceNote()},1800);
+function voiceState(){if(!TTS)return'none';if(VO)return'ok';if(!VCHK)return'wait';return speechSynthesis.getVoices().length?'nogerman':'unknown'}
+function updVoiceNote(){const el=document.getElementById('vnote');if(!el)return;const s=voiceState();el.innerHTML=s==='nogerman'||s==='none'?`<div class="warn" style="margin-bottom:14px"><b>${s==='none'?'This browser cannot play audio.':'Your device has no German voice,'}</b> ${s==='none'?'Try Chrome on Android or Safari on iPhone.':'so the audio may sound English.'} <a href="#me">See how to fix it</a></div>`:''}
+const FIXV=`<ul class="ul2 small"><li><b>Android:</b> Settings → search "Text-to-speech" → Preferred engine: Speech Services by Google → ⚙ → Install voice data → Deutsch (Deutschland).</li><li><b>iPhone / iPad:</b> Settings → Accessibility → Spoken Content → Voices → German → download a voice.</li><li><b>Windows:</b> Settings → Time &amp; language → Speech → Add voices → Deutsch.</li></ul><p class="small" style="margin:0">Then close and reopen this page.</p>`;
+function soundCheck(){const s=voiceState();return`<div class="sc"><button type="button" class="mic" data-say="Hallo! Wie geht's? Ich lerne Deutsch." aria-label="Play a German test sentence">${SPK}</button><p style="margin:0 0 12px"><b>Tap to hear:</b> “Hallo! Wie geht's? Ich lerne Deutsch.”</p>${s==='ok'?`<p class="oknote">✓ German voice found: ${esc(VO.name)}</p>`:s==='none'?'<p class="warn">This browser cannot play audio. Try Chrome on Android or Safari on iPhone.</p>':s==='nogerman'?`<div class="warn"><p style="margin:0 0 6px"><b>No German voice found on this device.</b> The audio may sound English. To add one:</p>${FIXV}</div>`:''}<div class="say-row" style="justify-content:center;margin-top:12px">${slowBtn()}</div><details class="help"><summary>I can't hear anything</summary><ul class="ul2 small"><li>Turn the volume up. On iPhone, turn off silent mode (the switch on the side).</li><li>If Bluetooth headphones are connected, check them or turn Bluetooth off.</li><li>Use Chrome (Android or computer) or Safari (iPhone).</li></ul>${s==='nogerman'?'':`<p class="small" style="margin:0 0 6px">If the voice sounds English, add a German voice:</p>${FIXV}`}</details></div>`}
+function speakAll(arr,el){if(!TTS||!arr.length){toast('Audio is not available in this browser');return}
+ try{speechSynthesis.cancel();if(talking)talking.classList.remove('talk');arr.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t.replace(/…/g,''));u.lang='de-DE';if(VO)u.voice=VO;u.rate=S.slow?.6:.88;if(i===arr.length-1&&el)u.onend=u.onerror=()=>el.classList.remove('talk');speechSynthesis.speak(u)});if(el){el.classList.add('talk');talking=el}}catch(e){}}
 if(TTS){voices();speechSynthesis.onvoiceschanged=voices}else $('#ttsnote').textContent='This browser has no speech support, so the Listen buttons are silent.';
 let talking=null;
 function speak(t,el){if(!TTS){toast('Audio is not available in this browser');return}
@@ -707,7 +988,7 @@ try{if(window.claude&&window.claude.use){window.claude.use('dictation').then(d=>
 const canSpeak=()=>DST!=='none'&&!((S.noSpeak||0)>Date.now());
 const MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
 const slowBtn=()=>`<button type="button" class="btn ghost slow" data-slow aria-pressed="${!!S.slow}">Slow audio: ${S.slow?'on':'off'}</button>`;
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say,b);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){speak(b.dataset.say,b);if(b.classList.contains('vw'))b.classList.add('heard')}
  if(e.target.closest('[data-slow]')){S.slow=!S.slow;save();document.querySelectorAll('[data-slow]').forEach(x=>{x.setAttribute('aria-pressed',S.slow);x.textContent='Slow audio: '+(S.slow?'on':'off')});toast(S.slow?'Audio will play slowly':'Audio at normal speed')}});
 
 /* ---------- quiz engine ---------- */
@@ -723,14 +1004,19 @@ function toType(q){return q.mode==='read'?{...q,t:'type',q:'Listen and type what
 function prep(q){if(q.t==='speak'&&!canSpeak())return toType(q);if(q.t||q.keep)return{...q};const idx=shuffle(q.o.map((_,k)=>k));return{...q,o:idx.map(k=>q.o[k]),a:idx.indexOf(q.a)}}
 function check(q,v){if(v==null||v==='')return false;if(!q.t)return v===q.a;if(q.t==='type')return q.a.some(a=>norm(a)===norm(v));if(q.t==='speak')return spBest(q,v).score>=.8;return[q.w,...(q.alt||[])].some(a=>norm(a)===norm(v))}
 const ansText=q=>!q.t?q.o[q.a]:q.t==='type'?q.a[0]:q.w;
+function fbSay(q){if(q.t==='speak'||q.t==='order')return q.w;if(q.noOA||NOAUD.test(q.q))return q.say||'';
+ const ans=strip(ansText(q));let base=strip(q.q);const qm=base.match(/"([^"]*___[^"]*)"/);if(qm)base=qm[1];
+ if(base.includes('___'))return base.replace(/\s*\([^)]*\)/g,'').replace('___',ans).trim();
+ return isDe(ans)?ans:(q.say||'')}
+const qAud=q=>q.say||NOAUD.test(q.q)?q.q:q.q.replace(/"([^"<>]+)"/g,(m,t)=>!t.includes('___')&&isDe(t)?`"<span class="sw" role="button" tabindex="0" data-say="${esc(t)}">${t}${SWI}</span>"`:m);
 function quiz(box,list,o={}){
  const inst=o.instant!==false,qs=list.map(prep),res=qs.map(q=>({q,ok:false,val:null}));let i=0,score=0,locked=false,done=false;
  function show(){
   locked=false;curSp.h=null;if(DICT&&DICT.active())DICT.stop().catch(()=>{});const q=qs[i];let sel=null;
   box.innerHTML=`<div class="qz"><div class="qtop"><span>${o.label?o.label(q,i,qs.length):'Question '+(i+1)+' of '+qs.length}</span>${inst?`<span id="qsc">${score} correct</span>`:''}</div>
-  <div class="prog"><i style="width:${i/qs.length*100}%"></i></div>${q.p?`<div class="pass">${q.p}</div>`:''}
+  <div class="prog"><i style="width:${i/qs.length*100}%"></i></div>${q.p?`<div class="pass">${q.p}<button type="button" class="btn ghost sm" data-say="${esc(strip(q.p))}" style="margin-top:10px">${SPK} Listen to the text</button></div>`:''}
   ${q.say?`<div class="say-row"><button type="button" class="btn red listen" data-say="${esc(q.say)}">${SPK} ${q.auto?'Play again':'Listen'}</button>${slowBtn()}</div>`:''}
-  <h3 class="qq">${q.q}</h3>${q.en?`<p class="qtr">${q.en}</p>`:''}<div class="qa"></div><div class="fb" role="status" hidden></div><div class="qnav"></div></div>`;
+  <h3 class="qq">${qAud(q)}</h3>${q.en?`<p class="qtr">${q.en}</p>`:''}<div class="qa"></div><div class="fb" role="status" hidden></div><div class="qnav"></div></div>`;
   const qa=$('.qa',box),nav=$('.qnav',box);
   const goBtn=f=>{nav.innerHTML=`<button class="btn red" type="button" id="qgo">${inst?'Check':(i<qs.length-1?'Next':'Finish')}</button>`;$('#qgo',box).onclick=f};
   if(q.auto&&q.say)setTimeout(()=>speak(q.say,$('.listen',box)),300);
@@ -775,7 +1061,8 @@ function quiz(box,list,o={}){
    qa.onclick=e=>{const b=e.target.closest('.tok');if(!b||locked)return;(b.parentNode===bank?line:bank).appendChild(b)};
    goBtn(()=>submit([...line.children].map(b=>b.textContent).join(' ')));
   }else{
-   qa.innerHTML=`<div class="opts">${q.o.map((t,k)=>`<button type="button" class="opt" data-k="${k}"><span class="key">${'ABCD'[k]}</span><span>${t}</span></button>`).join('')}</div>`;
+   const oa=!q.noOA&&!NOAUD.test(q.q);
+   qa.innerHTML=`<div class="opts">${q.o.map((t,k)=>`<div class="orow"><button type="button" class="opt" data-k="${k}"><span class="key">${'ABCD'[k]}</span><span>${t}</span></button>${oa&&isDe(t)?`<button type="button" class="osp" data-say="${esc(strip(t))}" aria-label="Listen: ${esc(strip(t))}">${SPK}</button>`:''}</div>`).join('')}</div>`;
    qa.querySelectorAll('.opt').forEach(b=>b.onclick=ev=>{if(locked)return;const k=+b.dataset.k;if(inst)submit(k,ev);else{sel=k;qa.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b))}});
    if(!inst)goBtn(()=>submit(sel));
   }
@@ -797,9 +1084,10 @@ function quiz(box,list,o={}){
   else{const el=$('#qin',box)||$('.line',box);el.classList.add(ok?'right':'wrong');if(el.tagName==='INPUT')el.disabled=true;box.querySelectorAll('.uml button').forEach(b=>b.disabled=true)}
   const fb=$('.fb',box);fb.hidden=false;fb.className='fb '+(ok?'good':'bad');
   fb.innerHTML=(ok?'<b>Richtig! (Correct!)</b> ':`<b>Not quite.</b> Answer: <b>${ansText(q)}</b>. `)+(q.x||'');
+  const fs=fbSay(q);if(fs)fb.insertAdjacentHTML('beforeend',`<div style="margin-top:10px"><button type="button" class="btn ghost sm" data-say="${esc(fs)}">${SPK} Listen: ${esc(fs)}</button></div>`);
   const sc=$('#qsc',box);if(sc)sc.textContent=score+' correct';
   if(!ok){const z=$('.qz',box);z.classList.remove('shake');void z.offsetWidth;z.classList.add('shake')}
-  const nav=$('.qnav',box);nav.innerHTML=`<button class="btn red" type="button" id="qnx">${i<qs.length-1?'Next':'See results'}</button>`;
+  const nav=$('.qnav',box);nav.innerHTML=`<button class="btn red" type="button" id="qnx">${i<qs.length-1?'Next':(o.endLabel||'See results')}</button>`;
   const nb=$('#qnx',box);nb.onclick=advance;nb.focus({preventScroll:true});
  }
  function advance(){i++;if(i>=qs.length)finish();else show()}
@@ -812,7 +1100,7 @@ function results(box,r,o={}){
  const your=x=>x.val==null||x.val===''?'no answer':!x.q.t?x.q.o[x.val]:esc(x.val);
  box.innerHTML=`<div class="res"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rt"/><circle cx="60" cy="60" r="52" class="rf" style="stroke:${pct>=PASS?'var(--ok)':'var(--gold)'};stroke-dasharray:326.7;stroke-dashoffset:326.7"/></svg><div><b>${pct}%</b><span>${r.score} of ${r.total}</span></div></div>
  <div class="rtext"><h2>${o.title||msg}</h2>${o.extra||''}<div class="row">${o.buttons||''}</div></div></div>
- ${wrong.length?`<div class="revw"><h3>Review your mistakes</h3><ol class="rev">${wrong.map(x=>`<li><b>${x.q.q}</b>${x.q.say?`<small>Audio: ${esc(x.q.say)}</small>`:''}<small>Your answer: ${your(x)}</small>Correct: <b>${ansText(x.q)}</b>${x.q.x?`<small>${x.q.x}</small>`:''}</li>`).join('')}</ol></div>`:''}`;
+ ${wrong.length?`<div class="revw"><h3>Review your mistakes</h3><ol class="rev">${wrong.map(x=>`<li><b>${x.q.q}</b>${x.q.say?`<small>Audio: ${esc(x.q.say)}</small>`:''}<small>Your answer: ${your(x)}</small>Correct: <b>${ansText(x.q)}</b>${(fs=>fs?` <button type="button" class="btn ghost sm" data-say="${esc(fs)}" aria-label="Listen">${SPK} Listen</button>`:'')(fbSay(x.q))}${x.q.x?`<small>${x.q.x}</small>`:''}</li>`).join('')}</ol></div>`:''}`;
  const rf=$('.rf',box);setTimeout(()=>rf.style.strokeDashoffset=326.7*(1-pct/100),60);
  box.scrollIntoView({block:'start',behavior:RM?'auto':'smooth'});
  return pct;
@@ -849,98 +1137,138 @@ ${[30,62,168,200].map(x=>`<circle cx="${x}" cy="406" r="8" fill="#222"/><circle 
 
 /* ---------- views ---------- */
 const app=$('#app');let stops=[];
-function cleanup(){stops.forEach(f=>f());stops=[];if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+function cleanup(){stops.forEach(f=>f());stops=[];document.body.classList.remove('focus');if(TTS)try{speechSynthesis.cancel()}catch(e){}}
+
+const HERO2=HERO.replace('<svg ','<svg preserveAspectRatio="xMidYMid slice" ');
+const goalSeg=()=>`<div class="seg" id="goal">${[[10,'Easy','5 min'],[30,'Regular','10–15 min'],[60,'Serious','20+ min']].map(([g,nm,t])=>`<button type="button" data-g="${g}" class="${g===S.goal?'on':''}">${nm} · ${t}</button>`).join('')}</div>`;
+function bindGoal(re){$('#goal').onclick=e=>{const b=e.target.closest('button');if(b){S.goal=+b.dataset.g;save();re()}}}
+const vwH=v=>`<button type="button" class="vw" data-say="${esc(v[0])}">${SPK}<span><b>${artH(v[0])}</b><br><small>${v[1]}</small>${pronH(v[0])}</span></button>`;
+const exH=p=>`<p class="ex"><button type="button" class="sp" data-say="${esc(p.say)}" aria-label="Listen">${SPK}</button><span><b>${p.de}</b><br><small>${p.en}</small></span></p>`;
+const termsH=id=>TERMS[id]?`<dl class="terms"><p style="margin:0 0 8px"><b>New grammar words, in plain English</b></p>${TERMS[id].map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`:'';
 
 function vHome(){
- const st=nextStep(),n=st.l||nextL(),d=dc(),tx=todayXP(),mc=(S.miss||[]).length,due=dueIds();
- const goH=st.c?`#check-${st.c.n}`:`#lesson-${n.id}`,goT=st.c?`Checkpoint ${st.c.n} (revise lessons ${st.c.a}–${st.c.b})`:`Lesson ${n.id} · ${n.de}`;
- const node=l=>`<a class="node ${passed(l.id)?'done':''} ${l===st.l&&!st.all?'next':''}" href="#lesson-${l.id}"><span>${l.id}</span><small><b>${l.de}</b><br>${l.en}${due.includes(l.id)?'<br><em>revise today</em>':''}</small></a>`;
- const cpn=c=>`<a class="node cp ${cpOk(c.n)?'done':''} ${st.c===c?'next':''}" href="#check-${c.n}"><span>★</span><small><b>Checkpoint ${c.n}</b><br>Revise lessons ${c.a}–${c.b}</small></a>`;
+ if(!S.onb){vWelcome(0);return}
+ const st=nextStep(),n=st.l||nextL(),d=dc(),tx=todayXP(),due=dueIds(),at=st.l&&!st.all&&S.lp[n.id]?S.lp[n.id]+1:0;
+ const goH=st.all?'#exam':st.c?`#check-${st.c.n}`:`#lesson-${n.id}`;
+ const node=l=>{const lk=!st.all&&!passed(l.id)&&l.id>n.id;return`<a class="node ${passed(l.id)?'done':''} ${l===st.l&&!st.all?'next':''} ${lk?'lock':''}" href="#lesson-${l.id}"><span>${l.id}</span><small><b>${l.de}</b><br>${l.en}${due.includes(l.id)?'<br><em>revise today</em>':''}</small></a>`};
+ const cpn=c=>`<a class="node cp ${cpOk(c.n)?'done':''} ${st.c===c?'next':''} ${!c.ids.every(passed)?'lock':''}" href="#check-${c.n}"><span>★</span><small><b>Checkpoint ${c.n}</b><br>Revise lessons ${c.a}–${c.b}</small></a>`;
  const pathOf=lv=>L.filter(l=>l.lv===lv).map(l=>node(l)+(cpAfter(l.id)?cpn(cpAfter(l.id)):'')).join('');
  const nx=Object.keys(S.rev).map(Number).sort((a,b)=>S.rev[a].due<S.rev[b].due?-1:1)[0];
- app.innerHTML=`<section class="band hero"><div class="wrap hgrid"><div>
- <p class="kick">German for your studies in Germany · A0 to A2</p>
- <h1>From your first Hallo to the Goethe A1 exam</h1>
- <p class="lead">No German needed to start. Short lessons in plain English, with audio for every word.</p>
- <div class="row"><a class="btn red big" href="${due.length?'#review':goH}">${due.length?`Revise first: ${due.length} lesson${due.length>1?'s':''}`:(d?'Continue':'Start')+': '+goT}</a><a class="btn ghost big" href="#daily">Daily challenge</a></div>
- <div class="stats"><div class="stat"><b>${S.xp}</b><span>XP</span></div><div class="stat"><b>${lvl()}</b><span>Level</span></div><div class="stat"><b>${streak()}</b><span>Day streak</span></div><div class="stat"><b>${d}/${L.length}</b><span>Lessons</span></div></div>
- </div><div class="hart">${HERO}</div></div></section>
- ${S.seen?'':`<section class="band" style="padding-bottom:0"><div class="wrap welcome"><h2>New to German? Start here</h2><p>Every lesson has three small steps. Plan 10–15 minutes a day: a little every day works better than a lot once a week.</p>
- <ol class="steps"><li><b>Learn</b>Read the short explanation. Tap the red buttons to hear the German.</li><li><b>Words</b>Listen to each word and say it out loud. Turn on slow audio if it is too fast.</li><li><b>Quiz</b>Score 80% to finish the lesson. Stuck? Press Hint.</li><li><b>Revise</b>Each lesson comes back after 1, 3, 7, 14 and 30 days, and there is a checkpoint after every few lessons. Do your revision first each day.</li><li><b>Practise</b>Flashcards and games every day. Try the exam after lesson 14.</li></ol>
- <div class="row"><a class="btn big" href="#lesson-1" id="wgo">Start lesson 1</a><button class="btn ghost big" type="button" id="wok" style="color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)">Hide this</button></div></div></section>`}
- <section class="band"><div class="wrap today">
-  ${d?`<div class="tcard rvc"><h3>${due.length?'Revision due':'Revision'}</h3>${due.length?`<p style="margin:0 0 12px">${due.length} lesson${due.length>1?'s are':' is'} ready to revise: ${due.slice(0,4).map(id=>'lesson '+id).join(', ')}${due.length>4?'…':''}. It takes about ${Math.min(due.length,4)*2} minutes and stops you forgetting. Do this first.</p><a class="btn red" href="#review">Revise now</a>`:`<p style="margin:0 0 12px">All revised for today. Well done!${nx?` Next up: lesson ${nx} on ${S.rev[nx].due===addDays(1)?'tomorrow':S.rev[nx].due}.`:''}</p><a class="btn ghost" href="#review">See the revision plan</a>`}</div>`:''}
-  <div class="tcard"><h3>Today's goal</h3><p class="mute" style="margin:0">${tx>=S.goal?'Done for today. Toll! Anything more is a bonus.':`${S.goal-tx} XP to go. One lesson quiz is about 60 XP.`}</p><div class="goalbar"><i style="width:${Math.min(100,tx/S.goal*100)}%"></i></div><p style="margin:0 0 10px"><b>${tx}</b> / ${S.goal} XP today</p>
-  <div class="seg" id="goal">${[[10,'Easy'],[30,'Regular'],[60,'Serious']].map(([g,nm])=>`<button type="button" data-g="${g}" class="${g===S.goal?'on':''}">${nm} · ${g}</button>`).join('')}</div></div>
-  <div class="tcard"><h3>Up next</h3><p style="margin:0 0 12px">${st.c?`<b>Checkpoint ${st.c.n}</b> – a short test of lessons ${st.c.a}–${st.c.b}. Pass it with 80% before the next lesson.`:`Lesson ${n.id}: <b>${n.de}</b> – ${n.en}`}</p><div class="row"><a class="btn red" href="${goH}">${st.c?'Start checkpoint':'Open lesson'}</a>${mc?`<a class="btn ghost" href="#mistakes">Fix my mistakes (${mc})</a>`:''}<a class="btn ghost" href="#cards">Flashcards</a></div></div>
- </div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><h2>Your path to A2</h2><p class="mute">Do the lessons in order: each one builds on the last. The ★ checkpoints make sure you still remember the earlier lessons.</p>
+ app.innerHTML=`<section class="band" style="padding-top:16px"><div class="wrap"><div id="vnote"></div><div class="today">
+ ${due.length?`<div class="tcard rvc"><p class="kick" style="margin:0 0 4px">Do this first</p><h2 style="margin:0 0 6px">Revision: ${due.length} lesson${due.length>1?'s':''}</h2><p style="margin:0 0 14px">Lesson${due.length>1?'s':''} ${due.slice(0,4).join(', ')}${due.length>4?'…':''} ${due.length>1?'are':'is'} ready to revise. About ${Math.min(due.length,4)*2} minutes, and it stops you forgetting.</p><a class="btn red big wide" href="#review">Revise now</a></div>`:''}
+ <div class="cont"><div class="art2">${HERO2}</div><div class="in"><p class="kick" style="margin:0 0 4px">${st.all?'All lessons done':st.c?'Revision checkpoint':d||at?'Continue learning':'Start here'}</p><h2 style="margin:0 0 6px">${st.c?`Checkpoint ${st.c.n}`:st.all?'Toll gemacht!':`Lesson ${n.id}: ${n.de}`}</h2><p style="margin:0 0 14px">${st.c?`A short test of lessons ${st.c.a}–${st.c.b}. Pass it with 80% to move on.`:st.all?'You finished every lesson. Keep revising and try the practice exam.':n.en+(at?` · you are at step ${at}`:'')}</p><a class="btn ${due.length?'ghost':'red'} big wide" href="${goH}">${st.all?'Try the practice exam':st.c?'Start the checkpoint':at?'Continue the lesson':d?'Start the lesson':'Start lesson 1'}</a></div></div>
+ <div class="tcard"><h3>Today's goal</h3><p class="mute" style="margin:0">${tx>=S.goal?'Done for today. Toll! Anything more is a bonus.':`${S.goal-tx} XP to go. One lesson is about 60–100 XP.`}</p><div class="goalbar"><i style="width:${Math.min(100,tx/S.goal*100)}%"></i></div><p style="margin:0 0 10px"><b>${tx}</b> / ${S.goal} XP today</p>${goalSeg()}</div>
+ ${!due.length&&d&&nx!=null?`<div class="tcard"><h3>Revision</h3><p style="margin:0 0 12px">All revised for today. Next up: lesson ${nx} ${S.rev[nx].due===addDays(1)?'tomorrow':'on '+S.rev[nx].due}.</p><a class="btn ghost" href="#review">See the revision plan</a></div>`:''}
+ </div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap" id="path"><h2>Your path</h2><p class="mute">Lessons build on each other, so go in order. The ★ checkpoints make sure you still remember the earlier lessons.</p>
  <p class="lvl">A1 · Goethe-Zertifikat A1 level</p><div class="path">${pathOf('A1')}</div>
- <p class="lvl">A2 · next step</p><div class="path">${pathOf('A2')}</div></div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><h2>Ways to practise</h2><div class="mgrid">
- <a class="mode m-blue" href="#cards"><span class="big">${allVoc.length}</span><h3>Flashcards</h3><p>Flip, listen, remember.</p></a>
- <a class="mode m-gold" href="#test"><span class="big">${pool.length}+</span><h3>Mock test</h3><p>Questions with explanations.</p></a>
- <a class="mode m-red" href="#exam"><span class="big">30′</span><h3>A1 exam</h3><p>Timed practice. 80% passes.</p></a>
- <a class="mode m-ink" href="#play"><span class="big">8</span><h3>Games</h3><p>Speak, blitz, match…</p></a></div></div></section>
- <section class="band" style="padding-top:0"><div class="wrap"><h2>Badges</h2><div class="badges">${BADGES.map(([m,name,desc,ok])=>`<div class="bdg ${ok()?'got':''}"><i>${m}</i><span><b>${name}</b><small>${desc}</small></span></div>`).join('')}</div></div></section>`;
- const hide=()=>{S.seen=true;save()};
- if($('#wok'))$('#wok').onclick=()=>{hide();vHome()};
- if($('#wgo'))$('#wgo').onclick=hide;
- $('#goal').onclick=e=>{const b=e.target.closest('button');if(b){S.goal=+b.dataset.g;save();vHome()}};
+ <p class="lvl">A2 · next step</p><div class="path">${pathOf('A2')}</div></div></section>`;
+ bindGoal(vHome);updVoiceNote();
 }
 
-function vLessons(){
- const n=nextL();
- const cpc=c=>`<a class="lc cpc ${cpOk(c.n)?'done':''}" href="#check-${c.n}" ${c.ids.every(passed)?'':'aria-disabled="true"'}><span class="n">★</span><b>Checkpoint ${c.n}</b><span>Revise lessons ${c.a}–${c.b}</span><span class="st">${S.cp[c.n]!=null?'Best: '+S.cp[c.n]+'%':c.ids.every(passed)?'Ready: 15 questions':'Unlocks after lesson '+c.b}</span><div class="bar"><i style="width:${S.cp[c.n]||0}%"></i></div></a>`;
- const card=(l,k)=>{const s=S.done[l.id];return`<a class="lc ${passed(l.id)?'done':''}" href="#lesson-${l.id}" style="animation-delay:${k*30}ms"><span class="n">${l.id}</span><b>${l.de}</b><span>${l.en}</span>${l===n?'<span><span class="tag">'+(dc()?'Up next':'Start here')+'</span></span>':''}<span class="st">${s!=null?'Best quiz score: '+s+'%':l.voc.length+' words · '+(l.quiz.length+3)+' quiz questions'}</span><div class="bar"><i style="width:${s||0}%"></i></div></a>`+(cpAfter(l.id)?cpc(cpAfter(l.id)):'')};
- app.innerHTML=`<section class="band phead"><div class="wrap"><h1>Lessons</h1><p class="lead">Each lesson has 3 steps: learn, words, quiz. About 15 minutes each. Score 80% in the quiz to finish a lesson. After every few lessons, a ★ checkpoint checks that you still remember them. ${dc()} of ${L.length} done.</p></div></section>
- <section class="band"><div class="wrap"><h2>A1 <span class="tag">Goethe A1</span></h2><div class="grid">${L.filter(l=>l.lv==='A1').map(card).join('')}</div>
- <h2 style="margin-top:40px">A2 <span class="tag">next step</span></h2><div class="grid">${L.filter(l=>l.lv==='A2').map(card).join('')}</div></div></section>`;
+function vWelcome(p){
+ document.body.classList.add('focus');
+ const pages=[
+  ()=>`<div class="art2 onbart">${HERO2}</div><h1>Learn German from zero</h1><p class="lead">No German needed. We start with "Hallo" and take you to the Goethe A1 exam, in plain English.</p>
+  <ul class="ul2"><li><b>Small steps.</b> A few new words at a time, then you practise them straight away.</li><li><b>Audio for every word.</b> Tap any red button or <span class="sw" role="button" tabindex="0" data-say="unterstrichen">underlined${SWI}</span> German word to hear it.</li><li><b>Revision that fights forgetting.</b> Each lesson comes back after 1, 3, 7, 14 and 30 days.</li><li><b>Speak and play.</b> Say words out loud, play games and take practice tests.</li></ul>`,
+  ()=>`<h1>Sound check</h1><p class="lead">You will listen to a lot of German, so let's make sure your audio works.</p>${soundCheck()}`,
+  ()=>`<h1>Your daily goal</h1><p class="lead">A little every day works much better than a lot once a week. You can change this later under Me.</p>${goalSeg()}`];
+ app.innerHTML=`<section class="band"><div class="onb"><p class="small mute">Step ${p+1} of 3</p>${pages[p]()}<div class="row" style="margin-top:24px">${p?'<button class="btn ghost big" type="button" id="ob">Back</button>':''}<button class="btn red big" type="button" id="on">${p<2?'Next':'Start lesson 1'}</button></div>${p===0?'<p class="small" style="margin-top:16px"><a href="#" id="oskip">I have used this app before: skip</a></p>':''}</div></section>`;
+ $('#on').onclick=()=>{if(p<2){vWelcome(p+1);scrollTo(0,0)}else{S.onb=1;S.seen=true;save();location.hash='lesson-1'}};
+ if($('#ob'))$('#ob').onclick=()=>vWelcome(p-1);
+ if($('#oskip'))$('#oskip').onclick=e=>{e.preventDefault();S.onb=1;save();route()};
+ if(p===2)bindGoal(()=>vWelcome(2));
 }
+
+/* a lesson as small steps: learn a bit, hear the words, practise, repeat, then a final check */
+function splitBody(h){const out=[];h.split(/(?=<h3>)/).map(s=>s.trim()).filter(Boolean).forEach(p=>{const m=/^<h3>([\s\S]*?)<\/h3>([\s\S]*)$/.exec(p);if(m)out.push({t:m[1],h:m[2]});else if(out.length)out[out.length-1].h+=p;else out.push({t:'Start here',h:p})});return out}
+function vgroups(v){const n=Math.ceil(v.length/4),sz=Math.ceil(v.length/n),o=[];for(let i=0;i<v.length;i+=sz)o.push(v.slice(i,i+sz));return o}
+function wordQs(g,l){const en=l.voc.map(v=>v[1]),de=l.voc.map(v=>v[0]),out=[];
+ g.forEach(([w,m],k)=>{
+  if(k%3===0)out.push({q:'Listen. What does it mean?',say:w,auto:1,...three(m,en),x:`${w} = ${m}`});
+  else if(k%3===1)out.push({q:`How do you say "${m}" in German?`,...three(w,de),x:`${m} = ${w}`});
+  else if(!/[…\/(]/.test(w+m))out.push({t:'speak',mode:'read',w,say:w,en:'Meaning: '+m,q:'Say this out loud:<span class="say-big">'+w+'</span>',x:w+' = '+m});
+  else out.push({q:`What does <b>${artH(w)}</b> mean?`,say:w,...three(m,en),x:`${w} = ${m}`})});
+ return out}
+const STOP=new Set('the and what which how does you your means mean correct word say with for this that from are is who when where why can german english not'.split(' '));
+const toks=s=>strip(s).toLowerCase().match(/[a-zäöüß]{3,}/g)||[];
+function placeQ(q,ch){if(q.c!=null)return Math.min(q.c,ch.length-1);const t=toks(q.q+' '+(q.o||[]).join(' ')+' '+(q.x||'')+' '+(Array.isArray(q.a)?q.a.join(' '):'')).filter(w=>!STOP.has(w));let best=ch.length-1,bs=0;ch.forEach((c,i)=>{const set=new Set(toks(c.t+' '+c.h));const s=t.filter(w=>set.has(w)).length;if(s>0&&s>=bs){bs=s;best=i}});return best}
+function buildSteps(l){
+ const ch=splitBody(l.body),gr=vgroups(l.voc),st=[],nq=l.quiz.length,per=ch.map(()=>[]);
+ l.quiz.forEach(q=>per[placeQ(q,ch)].push(q));
+ if(l.id>1)st.push({k:'warm'});
+ if(TERMS[l.id])st.push({k:'terms'});
+ for(let i=0;i<Math.max(ch.length,gr.length);i++){
+  if(ch[i]){st.push({k:'teach',t:ch[i].t,h:ch[i].h});if(per[i].length)st.push({k:'try',qs:per[i].slice(0,2)})}
+  if(gr[i]){st.push({k:'words',w:gr[i]});st.push({k:'try',qs:wordQs(gr[i],l),words:1})}}
+ st.push({k:'check'},{k:'done'});return st}
 
 function vLesson(id){
- const l=L.find(x=>x.id===id);if(!l){location.hash='lessons';return}
- const pv=L.find(x=>x.id===id-1),nx=L.find(x=>x.id===id+1),best=S.done[id],nq=l.quiz.length+5,tm=TERMS[id];
- app.innerHTML=`<section class="band phead" style="padding-bottom:18px"><div class="wrap narrow"><p class="small" style="margin-bottom:6px"><a href="#lessons">All lessons</a> · Lesson ${l.id} of ${L.length} <span class="tag">${l.lv}</span></p><h1>${l.de}</h1><p class="lead" style="margin:0"><b>${l.en}.</b> ${l.intro}</p></div></section>
- <div class="ltabs" role="tablist"><button type="button" role="tab" data-t="learn"><b>1</b>Learn</button><button type="button" role="tab" data-t="words"><b>2</b>Words</button><button type="button" role="tab" data-t="quiz"><b>3</b>Quiz</button></div>
- <section class="band" data-p="learn"><div class="narrow"><article class="lbody">
- ${tm?`<dl class="terms"><p style="margin:0 0 8px"><b>New grammar words, in plain English</b></p>${tm.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join('')}</dl>`:''}
- ${id>1?`<div class="warm" id="warm"><p style="margin:0 0 4px"><b>Warm-up · 1 minute</b></p><p class="mute" style="margin:0 0 12px">3 quick questions from earlier lessons, to wake up your memory before you learn something new.</p><div class="row"><button class="btn red" type="button" id="wu">Start warm-up</button><button class="btn ghost" type="button" id="wx">Skip</button></div></div>`:''}
- ${id<=2&&!S.seen?'<p class="tip"><b>How to use this page:</b> tap any red speaker button to hear the German, then repeat it out loud.</p>':''}
- ${l.body}</article><div class="nextstep"><button class="btn red big" type="button" data-to="words">Next: learn the words</button></div></div></section>
- <section class="band" data-p="words" hidden><div class="narrow"><h2>Words to learn</h2><p class="mute">Tap a word to hear it. Say it out loud after the voice.${id<=4?' The grey line shows roughly how it sounds to an English speaker.':''}</p>
- <div class="say-row">${slowBtn()}<a class="btn ghost" href="#cards" id="tocards">Practise as flashcards</a></div>
- <div class="voc">${l.voc.map(v=>`<button type="button" class="vw" data-say="${v[0]}">${SPK}<span><b>${artH(v[0])}</b><br><small>${v[1]}</small>${pronH(v[0])}</span></button>`).join('')}</div>
- <div class="nextstep"><button class="btn red big" type="button" data-to="quiz">Next: take the quiz</button></div></div></section>
- <section class="band" data-p="quiz" hidden><div class="narrow" id="lq"><h2>Lesson quiz</h2><p>${nq} short questions. Score 80% or more to complete the lesson${best!=null?` (your best: ${best}%)`:''}. If you are stuck, press <b>Hint</b>. Wrong answers are saved so you can practise them later.</p><button class="btn red big" type="button" id="qs">Start the quiz</button></div></section>
- <section class="band" style="padding-top:0"><div class="narrow lnav">${pv?`<a class="btn ghost" href="#lesson-${pv.id}">← ${pv.de}</a>`:'<span></span>'}${nx?`<a class="btn ghost" href="#lesson-${nx.id}">${nx.de} →</a>`:'<a class="btn ghost" href="#exam">Practice exam →</a>'}</div></section>`;
- const tabs=t=>{app.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==t);app.querySelectorAll('.ltabs button').forEach(b=>{const on=b.dataset.t===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
-  const tb=$('.ltabs');if(tb.getBoundingClientRect().top<0||scrollY>tb.offsetTop)scrollTo({top:tb.offsetTop-60,behavior:'auto'})};
- app.querySelectorAll('.ltabs button').forEach(b=>b.onclick=()=>tabs(b.dataset.t));
- app.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>tabs(b.dataset.to));
- tabs('learn');
- $('#tocards').onclick=()=>{S.deck=id;save()};
- if($('#warm')){const w=$('#warm');$('#wx').onclick=()=>w.remove();
-  $('#wu').onclick=()=>quiz(w,warmQs(id),{label:(q,i,n)=>`Warm-up · ${i+1} of ${n}`,onDone:r=>{w.innerHTML=`<p style="margin:0"><b>Warm-up: ${r.score} of ${r.total}.</b> ${r.score===r.total?'Perfect, your memory is working! ':'Good. Anything you missed is saved in My mistakes, so it comes back. '}Now read the new lesson below.</p>`;addXP(r.score*5)}})}
- const startQ=()=>{const box=$('#lq');
-  quiz(box,shuffle(l.quiz).concat(shuffle(allVoc.filter(v=>v.l===id)).slice(0,3).map(vocabQ),speakFor([id],2)),{onDone:r=>{
-   const pct=Math.round(r.score/r.total*100),first=!passed(id),ok=pct>=PASS;S.done[id]=Math.max(S.done[id]||0,pct);
-   if(ok&&!S.rev[id])S.rev[id]={s:0,due:addDays(1)};
-   const xp=r.score*10+(first&&ok?30:0),cp=cpAfter(id),cpNext=ok&&cp&&!cpOk(cp.n)&&cp.ids.every(passed);
-   results(box,r,{title:ok?`Lesson ${id} complete!`:'Almost there',extra:`<p>${ok?'You earned '+xp+' XP'+(first?' including a 30 XP completion bonus':'')+'. This lesson comes back for a quick revision tomorrow, so you do not forget it.'+(cpNext?` You finished lessons ${cp.a}–${cp.b}: next is <b>Checkpoint ${cp.n}</b>, a short revision test.`:''):`You need 80% to complete the lesson. Look at the mistakes below, re-read step 1, and try again. You can do it!`}</p>`,buttons:`<button class="btn ghost" type="button" id="qr">Try again</button>${cpNext?`<a class="btn red" href="#check-${cp.n}">Start checkpoint ${cp.n}</a>`:nx&&ok?`<a class="btn red" href="#lesson-${nx.id}">Next lesson</a>`:''}`});
-   addXP(xp);if(ok)confetti();$('#qr').onclick=startQ;
-  }});
- };
- $('#qs').onclick=startQ;
+ const l=L.find(x=>x.id===id);if(!l){location.hash='home';return}
+ const st=buildSteps(l),nx=L.find(x=>x.id===id+1),pv=L.find(x=>x.id===id-1),cp=cpAfter(id),last=st.length-2;
+ let cur=0;
+ function overview(){
+  document.body.classList.remove('focus');
+  const at=S.lp[id]||0,resume=at>0&&at<=last,open=L.filter(x=>x.id<id&&!passed(x.id));
+  app.innerHTML=`<section class="band phead"><div class="wrap narrow"><p class="small" style="margin-bottom:6px"><a href="#home">← Your path</a> · Lesson ${id} of ${L.length} <span class="tag">${l.lv}</span></p><h1>${l.de}</h1><p class="lead" style="margin:0"><b>${l.en}.</b> ${l.intro}</p></div></section>
+  <section class="band"><div class="narrow">
+  ${open.length?`<p class="warn">Lessons build on each other, and lesson ${open[0].id} (${open[0].de}) is not finished yet. <a href="#lesson-${open[0].id}">Do it first</a>, or carry on here if you already know it.</p>`:''}
+  <div class="tcard"><h3>In this lesson</h3><ol class="rvl">${splitBody(l.body).map(c=>`<li>${c.t}</li>`).join('')}<li>${l.voc.length} new words, all with audio</li><li>A final check: score 80% to finish</li></ol><p class="mute" style="margin:0">${st.length-1} small steps, about ${Math.round(st.length*.7)+3} minutes.${passed(id)?` You finished this lesson (best ${S.done[id]}%).`:''}</p></div>
+  <div class="row" style="margin-top:18px">${resume?`<button class="btn red big" type="button" id="lgo">Continue at step ${at+1}</button><button class="btn ghost big" type="button" id="lre">Start again</button>`:`<button class="btn red big" type="button" id="lgo">${passed(id)?'Do the lesson again':'Start the lesson'}</button>`}</div>
+  <div class="row" style="margin-top:12px"><a class="btn ghost" href="#notes-${id}">Read the lesson notes</a>${passed(id)||at>=last?'<button class="btn ghost" type="button" id="lfc">Go to the final check</button>':''}</div>
+  <div class="lnav" style="margin-top:30px">${pv?`<a class="btn ghost" href="#lesson-${pv.id}">← ${pv.de}</a>`:'<span></span>'}${nx?`<a class="btn ghost" href="#lesson-${nx.id}">${nx.de} →</a>`:'<a class="btn ghost" href="#exam">Practice exam →</a>'}</div></div></section>`;
+  $('#lgo').onclick=()=>go(resume?at:0);
+  if($('#lre'))$('#lre').onclick=()=>go(0);
+  if($('#lfc'))$('#lfc').onclick=()=>go(last);
+ }
+ function go(i){
+  cleanup();cur=i;S.lp[id]=i;save();document.body.classList.add('focus');const s=st[i];
+  app.innerHTML=`<section class="band" style="padding-top:10px;padding-bottom:0"><div class="lp"><div class="lptop"><button type="button" class="lpx" id="lpx" aria-label="Close the lesson">✕</button><div class="lpbar"><i style="width:${i/(st.length-1)*100}%"></i></div><span class="small mute">${Math.min(i+1,st.length-1)}/${st.length-1}</span></div><div class="lpc" id="lpc"></div><div class="lpfoot" id="lpf"></div></div></section>`;
+  $('#lpx').onclick=overview;scrollTo(0,0);
+  const c=$('#lpc'),f=$('#lpf');
+  const foot=(back,label,fn)=>{f.innerHTML=`${back&&i>0?'<button class="btn ghost big" type="button" id="lb">Back</button>':''}${label?`<button class="btn red big" type="button" id="lc">${label}</button>`:''}`;f.hidden=!f.innerHTML;if($('#lb'))$('#lb').onclick=()=>go(Math.max(0,i-1-(st[i-1].k==='try'&&i>1?1:0)));if($('#lc'))$('#lc').onclick=fn||(()=>go(i+1))};
+  const practice=(qs,xp,msg)=>quiz($('#tq'),qs,{label:(q,k,n)=>`${msg} · ${k+1} of ${n}`,endLabel:'Continue',onDone:r=>{if(xp)addXP(r.score*xp);toast(r.score===r.total?'Perfect! '+r.score+' of '+r.total:`${r.score} of ${r.total}. Your mistakes come back later.`);go(i+1)}});
+  if(s.k==='teach'){c.innerHTML=`<p class="lpk">Learn</p><h2>${s.t}</h2>${id<=2&&i<3?'<p class="tip"><b>How this works:</b> tap a red button or an underlined German word to hear it, then say it out loud.</p>':''}<div class="lbody">${s.h}</div>`;annotate(c);foot(1,'Continue')}
+  else if(s.k==='terms'){c.innerHTML=`<p class="lpk">Before you start</p><h2>Grammar words, in plain English</h2><p class="mute">This lesson uses a few grammar words. Here is what they mean.</p>${termsH(id)}`;foot(1,'Got it')}
+  else if(s.k==='words'){c.innerHTML=`<p class="lpk">New words</p><h2>Tap each word to hear it</h2><p class="mute">Listen, then say it out loud after the voice.${id<=4?' The grey line shows roughly how it sounds.':''}</p><div class="say-row">${slowBtn()}</div><div class="voc">${s.w.map(vwH).join('')}</div>`;foot(1,'Continue')}
+  else if(s.k==='try'){c.innerHTML=`<p class="lpk">${s.words?'Practise the new words':'Try it'}</p><div id="tq"></div>`;foot(0,'');practice(s.qs,2,'Practice')}
+  else if(s.k==='warm'){c.innerHTML=`<p class="lpk">Warm-up</p><h2>Do you remember these?</h2><p class="mute">3 quick questions from earlier lessons, to wake up your memory.</p><div id="tq"></div>`;f.innerHTML='<button class="btn ghost big" type="button" id="lc">Skip the warm-up</button>';$('#lc').onclick=()=>go(i+1);practice(warmQs(id),5,'Warm-up')}
+  else if(s.k==='check'){
+   const nq=l.quiz.length+5;
+   c.innerHTML=`<p class="lpk">Final check</p><div id="tq"><h2>Show what you learned</h2><p>${nq} questions about this lesson. Score 80% or more to finish it${S.done[id]!=null?` (your best: ${S.done[id]}%)`:''}. Stuck? Press <b>Hint</b>. Wrong answers are saved so they come back later.</p></div>`;
+   foot(1,'Start the final check',()=>{f.hidden=true;run()});
+   function run(){const box=$('#tq');
+    quiz(box,shuffle(l.quiz).concat(shuffle(allVoc.filter(v=>v.l===id)).slice(0,3).map(vocabQ),speakFor([id],2)),{onDone:r=>{
+     const pct=Math.round(r.score/r.total*100),first=!passed(id),ok=pct>=PASS;S.done[id]=Math.max(S.done[id]||0,pct);
+     if(ok&&!S.rev[id])S.rev[id]={s:0,due:addDays(1)};
+     const xp=r.score*10+(first&&ok?30:0);
+     results(box,r,{title:ok?`Lesson ${id} complete!`:'Almost there',extra:`<p>${ok?'You earned '+xp+' XP'+(first?' including a 30 XP completion bonus':'')+'. This lesson comes back for a quick revision tomorrow, so you do not forget it.':'You need 80% to finish the lesson. Look at the mistakes below, go back over the steps, and try again. You can do it!'}</p>`,buttons:ok?'<button class="btn red" type="button" id="qn">Continue</button>':'<button class="btn red" type="button" id="qr">Try again</button><button class="btn ghost" type="button" id="qb">Go over the lesson again</button>'});
+     addXP(xp);if(ok){confetti();$('#qn').onclick=()=>go(i+1)}else{$('#qr').onclick=()=>go(i);$('#qb').onclick=()=>go(0)}}})}
+  }
+  else if(s.k==='done'){
+   delete S.lp[id];save();const ph=PHR[id-1],cpNext=cp&&!cpOk(cp.n)&&cp.ids.every(passed);
+   c.innerHTML=`<p class="lpk">Lesson ${id} complete</p><h2>${ph.length?'Now you can say…':'Now you know these words'}</h2><p class="mute">Tap to listen, and repeat out loud. You can find these again under Practise → My phrases.</p><div class="say-row">${ph.length?`<button class="btn ghost" type="button" id="pall">${SPK} Play all</button>`:''}${slowBtn()}</div>${ph.length?ph.map(exH).join(''):`<div class="voc">${l.voc.map(vwH).join('')}</div>`}`;
+   if($('#pall'))$('#pall').onclick=e=>speakAll(ph.map(p=>p.say),e.currentTarget);
+   f.innerHTML=`<a class="btn ghost big" href="#home">Your path</a>${cpNext?`<a class="btn red big" href="#check-${cp.n}">Next: checkpoint ${cp.n}</a>`:nx?`<a class="btn red big" href="#lesson-${nx.id}">Next: lesson ${nx.id}</a>`:'<a class="btn red big" href="#exam">Practice exam</a>'}`;
+  }
+ }
+ overview();
+}
+
+function vNotes(id){
+ const l=L.find(x=>x.id===id);if(!l){location.hash='home';return}
+ app.innerHTML=`<section class="band phead"><div class="wrap narrow"><p class="small" style="margin-bottom:6px"><a href="#lesson-${id}">← Lesson ${id}</a></p><h1>Notes: ${l.de}</h1><p class="lead" style="margin:0">Everything from lesson ${id} on one page, for revision. Tap a red button or an underlined German word to hear it.</p></div></section>
+ <section class="band"><div class="narrow"><article class="lbody">${termsH(id)}${l.body}</article><h2 style="margin-top:30px">Words</h2><div class="say-row">${slowBtn()}</div><div class="voc">${l.voc.map(vwH).join('')}</div><div class="row" style="margin-top:26px"><a class="btn red" href="#lesson-${id}">Back to the lesson</a></div></div></section>`;
+ annotate($('.lbody'));
 }
 
 function vCards(){
- let deck=+S.deck||0,cur=null;
+ const ids=reached();let deck=+S.deck||0,cur=null;
  app.innerHTML=`<section class="band phead"><div class="wrap"><h1>Flashcards</h1><p class="lead">See the German word, try to remember the meaning, then tap the card to check. Tap <b>Got it</b> if you knew it, <b>Again</b> if not. Words you miss come back sooner.</p>
- <label class="lbl" for="deck">Deck</label><select id="deck"><option value="0">All words (${allVoc.length})</option>${L.map(l=>`<option value="${l.id}">${l.id}. ${l.de} – ${l.en}</option>`).join('')}</select></div></section>
+ <label class="lbl" for="deck">Deck</label><select id="deck"><option value="0">My lessons (${allVoc.filter(v=>ids.includes(v.l)).length} words)</option>${L.map(l=>`<option value="${l.id}">${l.id}. ${l.de} – ${l.en}${ids.includes(l.id)?'':' (not started)'}</option>`).join('')}</select></div></section>
  <section class="band"><div class="fcwrap"><div class="say-row">${slowBtn()}</div><div class="fstat"><span id="fm"></span><div class="prog"><i id="fp"></i></div></div><div id="fc"></div></div></section>`;
  const sel=$('#deck');sel.value=deck;
- const words=()=>deck?allVoc.filter(v=>v.l===deck):allVoc;
+ const words=()=>deck?allVoc.filter(v=>v.l===deck):allVoc.filter(v=>ids.includes(v.l));
  function stat(){const w=words(),m=w.filter(v=>(S.cards[v.de]||0)>=3).length;$('#fm').textContent=m+' of '+w.length+' learned';$('#fp').style.width=m/w.length*100+'%'}
  function next(){const w=words(),mn=Math.min(...w.map(v=>S.cards[v.de]||0));const c=w.filter(v=>(S.cards[v.de]||0)===mn&&v!==cur);cur=c.length?c[Math.floor(Math.random()*c.length)]:w[0];draw()}
  function draw(){const b=S.cards[cur.de]||0,ln=L.find(l=>l.id===cur.l);
@@ -957,10 +1285,10 @@ function vCards(){
 }
 
 function vTest(){
- app.innerHTML=`<section class="band phead"><div class="wrap"><h1>Mock test</h1><p class="lead">Mixed grammar and vocabulary questions from the lessons. After each answer you see the correct answer and why.</p></div></section><section class="band"><div class="wrap" id="tb"></div></section>`;
- const tb=$('#tb');let scope='all',len=15;
+ app.innerHTML=`<section class="band phead"><div class="wrap"><h1>Mock test</h1><p class="lead">Mixed grammar and vocabulary questions. It starts with the lessons you have reached. After each answer you see the correct answer and why.</p></div></section><section class="band"><div class="wrap" id="tb"></div></section>`;
+ const tb=$('#tb'),ids0=reached();let scope='mine',len=15;
  function setup(){
-  tb.innerHTML=`<div class="setup"><div><p class="lbl">Topics</p><div class="seg" id="sc">${[['all','All lessons'],['A1','A1 only'],['A2','A2 only'],['done','Lessons I finished']].map(([v,n])=>`<button type="button" data-v="${v}" class="${v===scope?'on':''}">${n}</button>`).join('')}</div></div>
+  tb.innerHTML=`<div class="setup"><div><p class="lbl">Topics</p><div class="seg" id="sc">${[['mine','My lessons'],['A1','All of A1'],['A2','All of A2'],['all','Everything']].map(([v,n])=>`<button type="button" data-v="${v}" class="${v===scope?'on':''}">${n}</button>`).join('')}</div></div>
   <div><p class="lbl">Number of questions</p><div class="seg" id="ln">${[10,15,25].map(v=>`<button type="button" data-v="${v}" class="${v===len?'on':''}">${v}</button>`).join('')}</div></div>
   <div class="row"><button class="btn red big" type="button" id="go">Start the test</button>${S.best.test!=null?`<span class="mute">Your best: ${S.best.test}%</span>`:''}</div></div>`;
   $('#sc').onclick=e=>{const b=e.target.closest('button');if(b){scope=b.dataset.v;setup()}};
@@ -968,7 +1296,7 @@ function vTest(){
   $('#go').onclick=start;
  }
  function start(){
-  const ids=L.filter(l=>scope==='all'||l.lv===scope||(scope==='done'&&passed(l.id))).map(l=>l.id);
+  const ids=L.filter(l=>scope==='all'||l.lv===scope||(scope==='mine'&&ids0.includes(l.id))).map(l=>l.id);
   if(!ids.length){toast('Finish a lesson first, or choose All lessons');return}
   const nv=Math.round(len*.25),ns=Math.round(len*.2),qs=shuffle(pool.filter(q=>ids.includes(q.lid))).slice(0,len-nv-ns).concat(shuffle(allVoc.filter(v=>ids.includes(v.l))).slice(0,nv).map(vocabQ),speakFor(ids,ns));
   quiz(tb,shuffle(qs),{onDone:r=>{const pct=Math.round(r.score/r.total*100);S.best.test=Math.max(S.best.test||0,pct);
@@ -999,29 +1327,39 @@ function vExam(){
 }
 
 function vPlay(auto){
- const today=day();
- const CH=[['speakit','Speak it',canSpeak()?'Say German words and sentences out loud. The app checks your pronunciation word by word.':'Say German out loud (needs Chrome or Edge on a computer or Android). Here it switches to typing.','m-blue'],['daily','Daily challenge',S.daily===today?'Done today. Play again for practice; the bonus returns tomorrow.':'10 mixed questions, new every day. +50 XP bonus once a day.','m-red'],['blitz','der-die-das blitz','60 seconds: pick the right article for as many nouns as you can.'+(S.best.blitz?' Best: '+S.best.blitz+'.':''),'m-blue'],['match','Word match','Match 6 German words to their meanings as fast as you can.'+(S.best.match?' Best: '+S.best.match+' s.':''),'m-gold'],['build','Sentence builder','Tap the words into the right order. Train verb position 2.','m-ink'],['dict','Dictation','Listen to German and type exactly what you hear.','m-blue'],['num','Number listening','Hear a German number and type it in digits.','m-red'],['mistakes','My mistakes',(S.miss||[]).length?'Practise the '+(S.miss||[]).length+' questions you got wrong. Right answers leave the list.':'No saved mistakes yet. Wrong quiz answers appear here.','m-gold']];
- app.innerHTML=`<section class="band phead"><div class="wrap"><h1>Challenges</h1><p class="lead">Short games for daily practice, 2–5 minutes each. Every game earns XP. New? Start with Word match or Number listening.</p></div></section>
- <section class="band"><div class="wrap"><div class="mgrid">${CH.map(c=>`<button type="button" class="mode ${c[3]}" data-g="${c[0]}"><h3>${c[1]}</h3><p>${c[2]}</p></button>`).join('')}</div><div class="game" id="game"></div></div></section>`;
- const g=$('#game');const startG=k=>{cleanup();g.onclick=null;G[k]();setTimeout(()=>g.scrollIntoView({behavior:RM?'auto':'smooth'}),30)};
- $('.mgrid').onclick=e=>{const b=e.target.closest('[data-g]');if(b)startG(b.dataset.g)};
+ const today=day(),ids=reached(),has=k=>ids.includes(k),rtxt=ids.length<2?'lesson 1':ids.every((x,k)=>x===k+1)?`lessons 1–${ids[ids.length-1]}`:`the ${ids.length} lessons you have reached`;
+ const CH=[['speakit','Speak it',canSpeak()?'Say German words and sentences out loud. The app checks them word by word.':'Say German out loud (needs Chrome or Edge). Here it switches to typing.','m-blue'],
+  ['daily','Daily challenge',S.daily===today?'Done today. Play again for practice; the bonus returns tomorrow.':'10 questions from your lessons. +50 XP bonus once a day.','m-red'],
+  ['match','Word match','Match 6 German words to their meanings, fast.'+(S.best.match?' Best: '+S.best.match+' s.':''),'m-gold'],
+  ['dict','Dictation','Listen to German and type what you hear.','m-blue'],
+  ['num','Number listening',has(3)?'Hear a German number and type it in digits.':'Numbers 0–20 for now. Lesson 3 teaches up to 100.','m-red'],
+  ['mistakes','My mistakes',(S.miss||[]).length?'Practise the '+(S.miss||[]).length+' questions you got wrong. Right answers leave the list.':'No saved mistakes yet. Wrong answers appear here.','m-ink'],
+  ['blitz','der-die-das blitz','60 seconds: pick the right article for each noun.'+(S.best.blitz?' Best: '+S.best.blitz+'.':''),'m-ink',has(5)?'':'Unlocks at lesson 5 (der, die, das).'],
+  ['build','Sentence builder','Tap the words into the right order. Train verb position 2.','m-gold',passed(6)?'':'Unlocks after lesson 6 (verbs).']];
+ const STUDY=[['#cards','Flashcards',allVoc.filter(v=>has(v.l)).length+' words from your lessons','m-blue'],['#phrases','My phrases','Every sentence from your lessons, with audio','m-gold'],['#test','Mock test','Questions with explanations','m-red'],['#exam','A1 exam','Timed practice. 80% passes.','m-ink']];
+ app.innerHTML=`<section class="band phead"><div class="wrap"><h1>Practise</h1><p class="lead">Practice uses only what you have reached so far: ${rtxt}. More unlocks as you learn.</p></div></section>
+ <section class="band"><div class="wrap"><h2>Study</h2><div class="mgrid">${STUDY.map(s=>`<a class="mode ${s[3]}" href="${s[0]}"><h3>${s[1]}</h3><p>${s[2]}</p></a>`).join('')}</div>
+ <h2 style="margin-top:34px">Games</h2><p class="mute">2–5 minutes each. Every game earns XP.</p><div class="mgrid" id="gg">${CH.map(c=>`<button type="button" class="mode ${c[3]} ${c[4]?'lockd':''}" data-g="${c[0]}"><h3>${c[1]}</h3><p>${c[4]?'🔒 '+c[4]:c[2]}</p></button>`).join('')}</div><div class="game" id="game"></div></div></section>`;
+ const g=$('#game');const startG=k=>{const c=CH.find(x=>x[0]===k);if(c&&c[4]){toast(c[4]);return}cleanup();g.onclick=null;G[k]();setTimeout(()=>g.scrollIntoView({behavior:RM?'auto':'smooth'}),30)};
+ $('#gg').onclick=e=>{const b=e.target.closest('[data-g]');if(b)startG(b.dataset.g)};
  const again=f=>{const b=$('#gag');if(b)b.onclick=()=>{cleanup();g.onclick=null;f()}};
  const qgame=(qs,title,xpEach,bonus,f)=>quiz(g,qs,{label:(q,i,n)=>`${title} · ${i+1} of ${n}`,onDone:r=>{const b=bonus?bonus():0;results(g,r,{extra:`<p>You earned ${r.score*xpEach+b} XP${b?' including the daily bonus':''}.</p>`,buttons:'<button class="btn red" type="button" id="gag">Play again</button>'});addXP(r.score*xpEach+b);if(r.score===r.total)confetti();again(f)}});
+ const myVoc=()=>allVoc.filter(v=>has(v.l)),big=dc()>=10;
  const G={
-  speakit(){const ids=L.map(l=>l.id);qgame(speakFor(ids,6).concat(shuffle(SENT).slice(0,2).map(s=>({t:'speak',mode:'tr',w:s[0],alt:s[2]||[],mean:s[1],q:`Say it in German:<span class="say-big">${s[1]}</span>`,x:`${s[0]} = ${s[1]}`}))),'Speak it',8,0,G.speakit)},
-  mistakes(){const qs=shuffle(pool.filter(q=>(S.miss||[]).includes(q.k))).slice(0,10);if(!qs.length){g.innerHTML='<div class="gend"><h3>No mistakes to fix</h3><p>When you answer a lesson or test question wrong, it is saved here so you can try again.</p><a class="btn red" href="#lessons">Go to lessons</a></div>';return}qgame(qs,'My mistakes',5,0,G.mistakes)},
-  daily(){qgame(shuffle(pool,rng(hash(today))).slice(0,10),'Daily challenge',5,()=>{if(S.daily===today)return 0;S.daily=today;return 50},G.daily)},
+  speakit(){qgame(speakFor(ids,big?6:8).concat(big?shuffle(SENT).slice(0,2).map(s=>({t:'speak',mode:'tr',w:s[0],alt:s[2]||[],mean:s[1],q:`Say it in German:<span class="say-big">${s[1]}</span>`,x:`${s[0]} = ${s[1]}`})):[]),'Speak it',8,0,G.speakit)},
+  mistakes(){const qs=shuffle(pool.filter(q=>(S.miss||[]).includes(q.k))).slice(0,10);if(!qs.length){g.innerHTML='<div class="gend"><h3>No mistakes to fix</h3><p>When you answer a question wrong, it is saved here so you can try again.</p><a class="btn red" href="#home">Go to your path</a></div>';return}qgame(qs,'My mistakes',5,0,G.mistakes)},
+  daily(){qgame(shuffle(pool.filter(q=>has(q.lid)),rng(hash(today))).slice(0,10),'Daily challenge',5,()=>{if(S.daily===today)return 0;S.daily=today;return 50},G.daily)},
   build(){qgame(shuffle(SENT).slice(0,8).map(s=>({t:'order',q:`Build the sentence: <i>${s[1]}</i>`,w:s[0],alt:s[2]||[]})),'Sentence builder',8,0,G.build)},
-  dict(){const w=shuffle(allVoc).slice(0,4).map(v=>({t:'type',q:'Listen and type what you hear.',say:v.de,auto:1,a:[v.de,v.de.replace(/^(der|die|das) /,'')],x:`${v.de} = ${v.en}`}));
-   const s=shuffle(SENT).slice(0,4).map(x=>({t:'type',q:'Listen and type the sentence.',say:x[0],auto:1,a:[x[0]],x:x[1]}));qgame(w.concat(s),'Dictation',8,0,G.dict)},
-  num(){const ns=shuffle([...Array(100).keys()].map(k=>k+1)).slice(0,10);qgame(ns.map(n=>({t:'type',noUml:1,q:'Type the number you hear, in digits.',say:numDe(n),auto:1,a:[String(n)],x:`${n} = ${numDe(n)}`})),'Number listening',5,0,G.num)},
+  dict(){const w=shuffle(myVoc()).slice(0,big?4:8).map(v=>({t:'type',q:'Listen and type what you hear.',say:v.de,auto:1,a:[v.de,v.de.replace(/^(der|die|das) /,'')],x:`${v.de} = ${v.en}`}));
+   const s=big?shuffle(SENT).slice(0,4).map(x=>({t:'type',q:'Listen and type the sentence.',say:x[0],auto:1,a:[x[0]],x:x[1]})):[];qgame(w.concat(s),'Dictation',8,0,G.dict)},
+  num(){const mx=has(3)?100:20,ns=shuffle([...Array(mx+1).keys()]).slice(0,10);qgame(ns.map(n=>({t:'type',noUml:1,q:'Type the number you hear, in digits.',say:numDe(n),auto:1,a:[String(n)],x:`${n} = ${numDe(n)}`})),'Number listening',5,0,G.num)},
   blitz(){
-   let sc=0,combo=0,cur=null,busy=false;const end=Date.now()+60000;
-   g.innerHTML=`<div class="blitz"><div class="prog time"><i id="bt" style="width:100%;background:var(--gold)"></i></div><div class="bstat"><span><span id="bs">0</span> points</span><span class="combo" id="bc"></span></div><div class="bw" id="bw" aria-live="polite"></div><div class="bbtn">${['der','die','das'].map((a,k)=>`<button type="button" class="art ${a}" data-a="${a}">${a}<small class="onlykeys" style="font-size:13px;opacity:.8">key ${k+1}</small></button>`).join('')}</div><p class="mute small" id="bh" style="margin-top:12px">&nbsp;</p></div>`;
-   const next=()=>{let n;do n=nouns[Math.floor(Math.random()*nouns.length)];while(n===cur&&nouns.length>1);cur=n;$('#bw').textContent=n.w;busy=false};
+   const ns=nouns.filter(n=>has(n.l));let sc=0,combo=0,cur=null,busy=false;const end=Date.now()+60000;
+   g.innerHTML=`<div class="blitz"><div class="prog time"><i id="bt" style="width:100%;background:var(--gold)"></i></div><div class="bstat"><span><span id="bs">0</span> points</span><span class="combo" id="bc"></span></div><div class="bw" id="bw" role="button" tabindex="0" aria-live="polite"></div><div class="bbtn">${['der','die','das'].map((a,k)=>`<button type="button" class="art ${a}" data-a="${a}">${a}<small class="onlykeys" style="font-size:13px;opacity:.8">key ${k+1}</small></button>`).join('')}</div><p class="mute small" id="bh" style="margin-top:12px">Tap the word to hear it.</p></div>`;
+   const next=()=>{let n;do n=ns[Math.floor(Math.random()*ns.length)];while(n===cur&&ns.length>1);cur=n;const w=$('#bw');w.textContent=n.w;w.dataset.say=n.w;busy=false};
    const pick=a=>{if(busy||!cur)return;const w=$('#bw'),h=$('#bh');
-    if(a===cur.a){combo++;sc+=combo>=5?2:1;w.classList.remove('good');void w.offsetWidth;w.classList.add('good');h.textContent=`${cur.a} ${cur.w} = ${cur.en}`;next()}
-    else{combo=0;busy=true;w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');h.innerHTML=`It's ${artH(cur.a+' '+cur.w)} (${cur.en})`;setTimeout(next,700)}
+    if(a===cur.a){combo++;sc+=combo>=5?2:1;w.classList.remove('good');void w.offsetWidth;w.classList.add('good');h.innerHTML=`<span class="sw" role="button" tabindex="0" data-say="${cur.a} ${cur.w}">${cur.a} ${cur.w}${SWI}</span> = ${cur.en}`;next()}
+    else{combo=0;busy=true;w.classList.remove('shake');void w.offsetWidth;w.classList.add('shake');h.innerHTML=`It's ${artH(cur.a+' '+cur.w)} (${cur.en})`;speak(cur.a+' '+cur.w);setTimeout(next,900)}
     $('#bs').textContent=sc;$('#bc').textContent=combo>=5?'Combo x2!':combo>=2?combo+' in a row':''};
    g.querySelectorAll('.art').forEach(b=>b.onclick=()=>pick(b.dataset.a));
    const kd=e=>{const a={'1':'der','2':'die','3':'das'}[e.key];if(a)pick(a)};document.addEventListener('keydown',kd);
@@ -1031,18 +1369,42 @@ function vPlay(auto){
    stops.push(()=>{clearInterval(tm);document.removeEventListener('keydown',kd)});next();
   },
   match(){
-   const ps=[],seen=new Set();for(const v of shuffle(allVoc)){if(seen.has(v.en))continue;seen.add(v.en);ps.push(v);if(ps.length===6)break}
+   const ps=[],seen=new Set();for(const v of shuffle(myVoc()).concat(shuffle(allVoc))){if(seen.has(v.en))continue;seen.add(v.en);ps.push(v);if(ps.length===6)break}
    const t0=Date.now();let sel=null,left=6;
-   g.innerHTML=`<div class="mh"><h3>Word match</h3><span id="mt">0 s</span></div><p class="mute">Tap a German word, then its meaning.</p><div class="mcols"><div>${shuffle(ps.map((_,i)=>i)).map(i=>`<button type="button" class="tok mb" data-s="l" data-i="${i}">${artH(ps[i].de)}</button>`).join('')}</div><div>${shuffle(ps.map((_,i)=>i)).map(i=>`<button type="button" class="tok mb" data-s="r" data-i="${i}">${ps[i].en}</button>`).join('')}</div></div>`;
+   g.innerHTML=`<div class="mh"><h3>Word match</h3><span id="mt">0 s</span></div><p class="mute">Tap a German word (you will hear it), then its meaning.</p><div class="mcols"><div>${shuffle(ps.map((_,i)=>i)).map(i=>`<button type="button" class="tok mb" data-s="l" data-i="${i}">${artH(ps[i].de)}</button>`).join('')}</div><div>${shuffle(ps.map((_,i)=>i)).map(i=>`<button type="button" class="tok mb" data-s="r" data-i="${i}">${ps[i].en}</button>`).join('')}</div></div>`;
    const tm=setInterval(()=>{const m=$('#mt');if(m)m.textContent=Math.round((Date.now()-t0)/1000)+' s'},500);stops.push(()=>clearInterval(tm));
    g.onclick=e=>{const b=e.target.closest('.mb');if(!b||b.disabled)return;
     if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');if(b.dataset.s==='l')speak(ps[+b.dataset.i].de);return}
-    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;if(!--left){clearInterval(tm);const s=Math.round((Date.now()-t0)/1000),nb=!S.best.match||s<S.best.match;if(nb)S.best.match=s;
+    if(sel.dataset.i===b.dataset.i){speak(ps[+b.dataset.i].de);[sel,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});sel=null;if(!--left){clearInterval(tm);const s=Math.round((Date.now()-t0)/1000),nb=!S.best.match||s<S.best.match;if(nb)S.best.match=s;
       setTimeout(()=>{g.onclick=null;g.innerHTML=`<div class="gend"><p>All matched in</p><div class="big">${s} s</div><p>${nb?'New personal best!':'Personal best: '+S.best.match+' s'}. You earned 20 XP.</p><button class="btn red" type="button" id="gag">Play again</button></div>`;addXP(20);if(nb)confetti();again(G.match)},400)}}
     else{const a=sel;[a,b].forEach(x=>{x.classList.remove('sel');x.classList.add('no');setTimeout(()=>x.classList.remove('no'),420)});sel=null}};
   }
  };
  if(auto&&G[auto])startG(auto);
+}
+
+function vPhrases(){
+ const ids=reached();
+ app.innerHTML=`<section class="band phead"><div class="wrap"><p class="small" style="margin-bottom:6px"><a href="#practice">← Practise</a></p><h1>My phrases</h1><p class="lead">Every example sentence from your lessons, with audio. Listen, repeat out loud, and use them in real life.</p><div class="say-row">${slowBtn()}</div></div></section>
+ <section class="band"><div class="narrow">${ids.map(id=>{const l=L.find(x=>x.id===id),p=PHR[id-1];return p.length?`<h2 style="margin-top:28px">${id}. ${l.de} <span class="mute" style="font:500 17px Barlow">${l.en}</span></h2><button class="btn ghost sm" type="button" data-all="${id}">${SPK} Play all</button>${p.map(exH).join('')}`:''}).join('')}
+ <p class="mute" style="margin-top:28px">More phrases appear as you reach new lessons.</p></div></section>`;
+ app.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>speakAll(PHR[+b.dataset.all-1].map(p=>p.say),b));
+}
+
+function vMe(){
+ const learned=Object.values(S.cards).filter(b=>b>=3).length,cps=CPS.filter(c=>cpOk(c.n)).length;
+ app.innerHTML=`<section class="band phead"><div class="wrap"><h1>Me</h1>
+ <div class="stats"><div class="stat"><b>${S.xp}</b><span>XP</span></div><div class="stat"><b>${lvl()}</b><span>Level</span></div><div class="stat"><b>${streak()}</b><span>Day streak</span></div><div class="stat"><b>${S.maxStreak||0}</b><span>Best streak</span></div>
+ <div class="stat"><b>${dc()}/${L.length}</b><span>Lessons</span></div><div class="stat"><b>${cps}/${CPS.length}</b><span>Checkpoints</span></div><div class="stat"><b>${learned}</b><span>Words learned</span></div><div class="stat"><b>${(S.miss||[]).length}</b><span>Mistakes to fix</span></div></div></div></section>
+ <section class="band"><div class="wrap today">
+  <div class="tcard" id="sound"><h3>Sound</h3>${soundCheck()}</div>
+  <div class="tcard"><h3>Daily goal</h3><p class="mute">How much XP do you want each day?</p>${goalSeg()}</div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Badges</h2><div class="badges">${BADGES.map(([m,name,desc,ok])=>`<div class="bdg ${ok()?'got':''}"><i>${m}</i><span><b>${name}</b><small>${desc}</small></span></div>`).join('')}</div></div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><h2>Help</h2><div class="row"><button class="btn ghost" type="button" id="tour">Show the welcome tour again</button><button class="btn ghost" type="button" id="reset">Reset my progress</button></div></div></section>`;
+ bindGoal(vMe);
+ $('#tour').onclick=()=>{S.onb=0;save();location.hash='home';route()};
+ let armed=0;$('#reset').onclick=e=>{const b=e.currentTarget;if(Date.now()-armed<4000){S=FRESH();S.onb=1;save();hud();route();toast('Progress reset');armed=0}else{armed=Date.now();b.textContent='Tap again to erase all XP and progress';setTimeout(()=>{if(b.isConnected)b.textContent='Reset my progress'},4000)}};
 }
 
 function vReview(auto){
@@ -1087,14 +1449,16 @@ function vReview(auto){
 
 /* ---------- router ---------- */
 function route(){
- cleanup();const h=location.hash.slice(1)||'home',m=/^lesson-(\d+)$/.exec(h),ck=/^check-(\d+)$/.exec(h);const key=m?'lessons':ck?'review':h;
+ cleanup();const h=location.hash.slice(1)||'home',m=/^lesson-(\d+)$/.exec(h),nt=/^notes-(\d+)$/.exec(h),ck=/^check-(\d+)$/.exec(h);
+ const key=m||nt||h==='lessons'?'home':ck?'review':['practice','play','cards','test','exam','daily','mistakes','phrases'].includes(h)?'practice':['review','me'].includes(h)?h:'home';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+key));
- const V={home:vHome,lessons:vLessons,cards:vCards,test:vTest,exam:vExam,play:vPlay,review:()=>vReview()};
- if(m)vLesson(+m[1]);else if(ck)vReview(+ck[1]);else if(h==='daily'||h==='mistakes'){document.querySelector('nav a[href="#play"]').classList.add('on');vPlay(h)}else(V[h]||vHome)();
+ const V={home:vHome,lessons:vHome,cards:vCards,test:vTest,exam:vExam,play:()=>vPlay(),practice:()=>vPlay(),review:()=>vReview(),me:vMe,phrases:vPhrases};
+ if(m)vLesson(+m[1]);else if(nt)vNotes(+nt[1]);else if(ck)vReview(+ck[1]);else if(h==='daily'||h==='mistakes')vPlay(h);else(V[h]||vHome)();
  app.classList.remove('in');void app.offsetWidth;app.classList.add('in');window.scrollTo(0,0);
+ if(h==='lessons'&&S.onb)setTimeout(()=>{const p=$('#path');if(p)p.scrollIntoView()},60);
 }
 addEventListener('hashchange',route);
-let armed=0;$('#reset').onclick=e=>{const b=e.currentTarget;if(Date.now()-armed<4000){S=FRESH();save();hud();route();b.textContent='Reset my progress';toast('Progress reset');armed=0}else{armed=Date.now();b.textContent='Tap again to erase all XP and progress';setTimeout(()=>{b.textContent='Reset my progress'},4000)}};
+document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('.sw,.bw');if(b&&b.dataset.say&&(e.key==='Enter'||e.key===' ')){e.preventDefault();speak(b.dataset.say,b)}});
 hud();route();
 }
 </script>
